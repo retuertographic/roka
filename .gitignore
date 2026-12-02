@@ -47,3 +47,6 @@ next-env.d.ts
 
 # Local temp files
 temp/
+
+# Variantes WebP del build estático (scripts/build-static-images.mjs)
+/public/_img

@@ -8,7 +8,23 @@ const securityHeaders = [
   { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), interest-cohort=()" },
 ];
 
-const nextConfig: NextConfig = {
+/*
+ * STATIC_EXPORT=1 genera un sitio estático en ./out (GitHub Pages).
+ * NEXT_PUBLIC_BASE_PATH fija la subruta desde la que se sirve (p. ej. "/roka").
+ * Sin ellas se compila como servidor Node standalone (Vercel / Docker).
+ */
+const staticExport = process.env.STATIC_EXPORT === "1";
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
+const staticConfig: NextConfig = {
+  output: "export",
+  basePath,
+  trailingSlash: true,
+  env: { NEXT_PUBLIC_STATIC_EXPORT: "1" },
+  images: { loader: "custom", loaderFile: "./src/lib/image-loader.ts" },
+};
+
+const serverConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
   images: {
@@ -28,4 +44,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default staticExport ? staticConfig : serverConfig;

@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - master
+      - claude/elegant-maxwell-1u16gf
   pull_request:
     branches:
       - master
+      - claude/elegant-maxwell-1u16gf
 
 jobs:
   quality:

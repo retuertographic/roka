@@ -11,7 +11,10 @@ import { CONVERSIONS, gtag } from "./gtag"
 import { PhoneLink } from "./phone-link"
 import { Reveal } from "./reveal"
 
-type Status = "idle" | "sending" | "ok" | "error"
+type Status = "idle" | "sending" | "ok" | "mail" | "error"
+
+// En GitHub Pages no hay servidor: el formulario abre el programa de correo del visitante.
+const STATIC = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1"
 
 export function Contact() {
   const [status, setStatus] = useState<Status>("idle")
@@ -21,6 +24,15 @@ export function Contact() {
     setStatus("sending")
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form))
+    if (data.website) return setStatus("ok")
+    if (STATIC) {
+      const body = `${data.message}\n\n${data.name} · ${data.email}`
+      window.location.href = `mailto:info@rokacreativa.com?subject=${encodeURIComponent(
+        `Contacto web — ${data.name}`
+      )}&body=${encodeURIComponent(body)}`
+      setStatus("mail")
+      return
+    }
     try {
       const res = await fetch("/api/contact", {
         method: "POST",
@@ -130,6 +142,12 @@ export function Contact() {
             {status === "ok" && (
               <p className="text-sm text-muted-foreground" role="status">
                 ¡Mensaje recibido! Te contactamos pronto. 🤘
+              </p>
+            )}
+            {status === "mail" && (
+              <p className="text-sm text-muted-foreground" role="status">
+                Te hemos abierto tu programa de correo con el mensaje listo: solo tienes que
+                enviarlo. Si no se abre, escríbenos a info@rokacreativa.com
               </p>
             )}
             {status === "error" && (
