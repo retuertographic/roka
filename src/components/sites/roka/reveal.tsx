@@ -1,8 +1,14 @@
 "use client"
 
-import { motion } from "motion/react"
+import { useEffect, useRef } from "react"
 
-/** Aparición suave al entrar en pantalla (una sola vez). */
+/**
+ * Aparición suave al entrar en pantalla (una sola vez).
+ *
+ * El HTML del servidor se pinta visible: solo se ocultan, tras hidratar, los bloques
+ * que aún quedan por debajo del pliegue. Así lo que se ve al cargar no espera al JS
+ * (mejor LCP) y sin JavaScript todo el contenido sigue siendo visible.
+ */
 export function Reveal({
   children,
   delay = 0,
@@ -12,15 +18,32 @@ export function Reveal({
   delay?: number
   className?: string
 }) {
+  const ref = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    if (el.getBoundingClientRect().top < window.innerHeight - 80) return
+    el.dataset.reveal = "hidden"
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        el.dataset.reveal = "in"
+        io.disconnect()
+      },
+      { rootMargin: "0px 0px -80px 0px" }
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   return (
-    <motion.div
+    <div
+      ref={ref}
       className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.21, 0.47, 0.32, 0.98] }}
+      style={delay ? { transitionDelay: `${delay}s` } : undefined}
     >
       {children}
-    </motion.div>
+    </div>
   )
 }

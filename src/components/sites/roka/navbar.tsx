@@ -28,7 +28,7 @@ export function Navbar() {
             priority
           />
         </Link>
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
           {links.map((l) => (
             <Link
               key={l.href}
@@ -53,7 +53,7 @@ export function Navbar() {
           />
           <SheetContent side="right" className="w-64">
             <SheetTitle className="sr-only">Menú</SheetTitle>
-            <nav className="mt-12 flex flex-col gap-6 px-4">
+            <nav aria-label="Menú móvil" className="mt-12 flex flex-col gap-6 px-4">
               {links.map((l) => (
                 <Link key={l.href} href={l.href} className="text-lg font-medium">
                   {l.label}

@@ -7,6 +7,7 @@ import { ArrowRightIcon } from "lucide-react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { imageSize } from "./data/image-sizes"
 import { CATEGORIA_LABEL, destacados, type Trabajo } from "./data/trabajos"
 import { Reveal } from "./reveal"
 import { SectionHeading } from "./section-heading"
@@ -36,8 +37,7 @@ export function Portfolio() {
                 <Image
                   src={t.image}
                   alt={t.alt}
-                  width={1200}
-                  height={900}
+                  {...imageSize(t.image)}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
                 />

@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { trabajos } from "@/components/sites/roka/data/trabajos"
+import { JsonLd, breadcrumb } from "@/components/sites/roka/json-ld"
 import { PageHeader } from "@/components/sites/roka/page-header"
 import { TrabajosGallery } from "@/components/sites/roka/trabajos-gallery"
 
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 export default function TrabajosPage() {
   return (
     <main className="flex-1 pt-16">
+      <JsonLd data={breadcrumb("Trabajos", "/trabajos")} />
       <PageHeader eyebrow="Portfolio" title="Trabajos">
         Del helicóptero al flyer: una muestra real de lo que sale de nuestro taller para marcas de
         todo Tenerife.

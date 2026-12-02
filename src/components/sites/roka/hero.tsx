@@ -1,10 +1,9 @@
 "use client"
 
-import { useRef } from "react"
+import { useEffect, useRef } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { ArrowDownIcon } from "lucide-react"
-import { motion, useAnimationFrame } from "motion/react"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -26,33 +25,38 @@ function GridBeams() {
   const gridRef = useRef<HTMLDivElement>(null)
   const beamRefs = useRef<(HTMLSpanElement | null)[]>([])
   const offset = useRef(0)
-  const reduced = useRef<boolean | null>(null)
   const beams = useRef<Beam[]>(BEAMS.map((b) => ({ ...b })))
 
-  useAnimationFrame((_, delta) => {
-    if (reduced.current === null)
-      reduced.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (reduced.current) return
-    const dt = Math.min(delta, 100) / 1000
-    offset.current += 8 * dt
-    const o = offset.current % GRID
-    if (gridRef.current) gridRef.current.style.backgroundPosition = `${o}px ${o}px`
-    beams.current.forEach((b, i) => {
-      const el = beamRefs.current[i]
-      if (!el) return
-      b.pos += b.speed * dt
-      b.lane += 8 * dt
-      const along = b.axis === "x" ? window.innerWidth : window.innerHeight
-      const across = b.axis === "x" ? window.innerHeight : window.innerWidth
-      if (b.pos > along + 180 || b.lane > across + GRID) {
-        b.pos = -180 - 600 * Math.random()
-        b.lane =
-          GRID * (1 + Math.floor(Math.random() * Math.max(1, Math.floor(across / GRID) - 1))) + o
-      }
-      el.style.transform =
-        b.axis === "x" ? `translate(${b.pos}px, ${b.lane}px)` : `translate(${b.lane}px, ${b.pos}px)`
-    })
-  })
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    let raf = 0
+    let prev = performance.now()
+    const tick = (now: number) => {
+      const dt = Math.min(now - prev, 100) / 1000
+      prev = now
+      offset.current += 8 * dt
+      const o = offset.current % GRID
+      if (gridRef.current) gridRef.current.style.backgroundPosition = `${o}px ${o}px`
+      beams.current.forEach((b, i) => {
+        const el = beamRefs.current[i]
+        if (!el) return
+        b.pos += b.speed * dt
+        b.lane += 8 * dt
+        const along = b.axis === "x" ? window.innerWidth : window.innerHeight
+        const across = b.axis === "x" ? window.innerHeight : window.innerWidth
+        if (b.pos > along + 180 || b.lane > across + GRID) {
+          b.pos = -180 - 600 * Math.random()
+          b.lane =
+            GRID * (1 + Math.floor(Math.random() * Math.max(1, Math.floor(across / GRID) - 1))) + o
+        }
+        el.style.transform =
+          b.axis === "x" ? `translate(${b.pos}px, ${b.lane}px)` : `translate(${b.lane}px, ${b.pos}px)`
+      })
+      raf = requestAnimationFrame(tick)
+    }
+    raf = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(raf)
+  }, [])
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden">
@@ -101,12 +105,7 @@ export function Hero() {
             "radial-gradient(ellipse 60% 50% at 30% 40%, oklch(0.985 0 0), transparent 70%)",
         }}
       />
-      <motion.div
-        className="pointer-events-none absolute top-24 right-4 hidden opacity-15 md:right-16 md:block"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.15 }}
-        transition={{ duration: 1, delay: 0.8 }}
-      >
+      <div className="hero-fade pointer-events-none absolute top-24 right-4 hidden opacity-15 md:right-16 md:block">
         <Image
           src="/badge-white.png"
           alt=""
@@ -114,59 +113,41 @@ export function Hero() {
           height={711}
           className="size-40 [animation:spin_30s_linear_infinite] lg:size-56"
         />
-      </motion.div>
+      </div>
 
       <div className="relative z-10 mx-auto w-full max-w-6xl px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
+        <div className="hero-in">
           <Badge variant="outline" className="mb-6 rounded-full px-4 py-1 text-sm">
             Agencia creativa · Tenerife Sur
           </Badge>
-        </motion.div>
+        </div>
         <h1 className="sr-only">
           Roka Creativa — Agencia de diseño gráfico, imprenta y desarrollo web en Tenerife Sur
         </h1>
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15, ease: [0.21, 0.47, 0.32, 0.98] }}
-        >
+        <div className="hero-in [--hero-d:0.15s] [--hero-t:0.8s] [--hero-y:60px]">
           <Image
             src="/logo-white.png"
             alt="Roka Creativa"
             width={931}
             height={549}
             priority
-            sizes="(max-width: 1024px) 576px, 672px"
+            sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 1024px) 576px, 672px"
             className="h-auto w-full max-w-xl lg:max-w-2xl"
           />
-        </motion.div>
-        <motion.p
-          className="mt-8 max-w-xl text-lg text-muted-foreground"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.55 }}
-        >
+        </div>
+        <p className="hero-in mt-8 max-w-xl text-lg text-muted-foreground [--hero-d:0.55s]">
           Diseño gráfico, imprenta, rotulación y desarrollo web. Transformamos tus ideas en
           riffs visuales que dejan huella.{" "}
           <span className="mt-2 block font-medium text-foreground">Let&apos;s Rock Your Brand 🤘</span>
-        </motion.p>
-        <motion.div
-          className="mt-10 flex flex-wrap gap-4"
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.7 }}
-        >
+        </p>
+        <div className="hero-in mt-10 flex flex-wrap gap-4 [--hero-d:0.7s]">
           <Button size="lg" nativeButton={false} render={<Link href="#trabajos" />}>
             Ver trabajos
           </Button>
           <Button size="lg" variant="outline" nativeButton={false} render={<Link href="#contacto" />}>
             Hablemos <ArrowDownIcon className="ml-1 size-4" />
           </Button>
-        </motion.div>
+        </div>
       </div>
 
       <div className="absolute bottom-0 w-full overflow-hidden border-t border-white/10 py-4">

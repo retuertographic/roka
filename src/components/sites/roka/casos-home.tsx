@@ -5,6 +5,7 @@ import { ArrowRightIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { imageSize } from "./data/image-sizes"
 import { casos } from "./data/casos"
 import { Reveal } from "./reveal"
 import { SectionHeading } from "./section-heading"
@@ -42,8 +43,7 @@ export function CasosHome() {
                   <Image
                     src={img.src}
                     alt={img.alt}
-                    width={1200}
-                    height={900}
+                    {...imageSize(img.src)}
                     sizes="(max-width: 768px) 100vw, 50vw"
                     className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
                   />

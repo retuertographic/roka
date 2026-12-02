@@ -1,6 +1,7 @@
 import Image from "next/image"
 
 import { Badge } from "@/components/ui/badge"
+import { imageSize } from "./data/image-sizes"
 import type { Caso } from "./data/casos"
 import { Reveal } from "./reveal"
 
@@ -9,7 +10,7 @@ export function CasoArticle({ caso }: { caso: Caso }) {
     <article>
       <Reveal>
         <div className="flex flex-wrap items-center justify-between gap-4">
-          <h3 className="font-heading text-3xl font-bold tracking-tight">{caso.cliente}</h3>
+          <h2 className="font-heading text-3xl font-bold tracking-tight">{caso.cliente}</h2>
           {caso.logo && (
             <Image
               src={caso.logo.src}
@@ -36,8 +37,7 @@ export function CasoArticle({ caso }: { caso: Caso }) {
               <Image
                 src={f.src}
                 alt={f.alt}
-                width={1200}
-                height={900}
+                {...imageSize(f.src)}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
               />

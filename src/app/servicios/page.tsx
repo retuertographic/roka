@@ -1,11 +1,30 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
+import { SITE_URL } from "@/lib/site"
 import { Button } from "@/components/ui/button"
 import { servicios } from "@/components/sites/roka/data/servicios"
 import { PageHeader } from "@/components/sites/roka/page-header"
+import { JsonLd, breadcrumb } from "@/components/sites/roka/json-ld"
 import { Reveal } from "@/components/sites/roka/reveal"
 import { ServicioSection } from "@/components/sites/roka/servicio-section"
+
+const serviciosLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Servicios de Roka Creativa",
+  itemListElement: servicios.map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Service",
+      name: s.titulo,
+      description: s.resumen,
+      areaServed: "Tenerife",
+      provider: { "@id": `${SITE_URL}/#negocio` },
+    },
+  })),
+}
 
 const description =
   "Diseño gráfico y branding, imprenta, cartelería, rotulación, soportes y displays, textil, merchandising, desarrollo web y marketing en Adeje, Tenerife Sur."
@@ -20,6 +39,8 @@ export const metadata: Metadata = {
 export default function ServiciosPage() {
   return (
     <main className="flex-1 pt-16">
+      <JsonLd data={breadcrumb("Servicios", "/servicios")} />
+      <JsonLd data={serviciosLd} />
       <PageHeader eyebrow="Qué hacemos" title="Servicios">
         Todo lo que tu marca necesita, bajo un mismo techo en Adeje: del diseño a la instalación,
         sin intermediarios. Aquí te contamos qué es cada cosa y para qué sirve.

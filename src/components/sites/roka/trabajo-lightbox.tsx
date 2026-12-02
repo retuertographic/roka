@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
+import { imageSize } from "./data/image-sizes"
 import { CATEGORIA_LABEL, type Trabajo } from "./data/trabajos"
 
 /**
@@ -37,6 +38,16 @@ export function TrabajoLightbox({
   return (
     <Dialog open={trabajo !== null} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
+        onKeyDown={(e) => {
+          if (!nav) return
+          if (e.key === "ArrowLeft") {
+            e.preventDefault()
+            onPrev?.()
+          } else if (e.key === "ArrowRight") {
+            e.preventDefault()
+            onNext?.()
+          }
+        }}
         className={cn(
           "max-h-[95dvh] gap-3 overflow-y-auto p-3",
           wide ? "sm:max-w-4xl" : "sm:max-w-3xl"
@@ -48,8 +59,7 @@ export function TrabajoLightbox({
               key={t.image}
               src={t.image}
               alt={t.alt}
-              width={1600}
-              height={1200}
+              {...imageSize(t.image)}
               sizes={wide ? "(max-width: 1024px) 95vw, 896px" : "(max-width: 1024px) 95vw, 768px"}
               className={cn(
                 "mx-auto h-auto w-auto rounded-lg object-contain",

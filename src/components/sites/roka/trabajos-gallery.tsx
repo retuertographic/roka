@@ -1,9 +1,10 @@
 "use client"
 
-import { useEffect, useMemo, useState } from "react"
+import { useMemo, useState } from "react"
 import Image from "next/image"
 
 import { Badge } from "@/components/ui/badge"
+import { imageSize } from "./data/image-sizes"
 import { CATEGORIAS, CATEGORIA_LABEL, type Trabajo } from "./data/trabajos"
 import { Reveal } from "./reveal"
 import { TrabajoLightbox } from "./trabajo-lightbox"
@@ -19,15 +20,6 @@ export function TrabajosGallery({ trabajos }: { trabajos: Trabajo[] }) {
   const prev = () => setIndex((i) => (i === null ? i : (i + n - 1) % n))
   const next = () => setIndex((i) => (i === null ? i : (i + 1) % n))
 
-  useEffect(() => {
-    if (index === null) return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") setIndex((i) => (i === null ? i : (i + n - 1) % n))
-      if (e.key === "ArrowRight") setIndex((i) => (i === null ? i : (i + 1) % n))
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [index, n])
 
   return (
     <>
@@ -53,8 +45,7 @@ export function TrabajosGallery({ trabajos }: { trabajos: Trabajo[] }) {
                     <Image
                       src={t.image}
                       alt={t.alt}
-                      width={1200}
-                      height={900}
+                      {...imageSize(t.image)}
                       sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                       className="h-auto w-full transition-transform duration-500 group-hover:scale-105"
                     />

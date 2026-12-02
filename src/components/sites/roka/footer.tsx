@@ -113,7 +113,7 @@ export function Footer() {
             © {new Date().getFullYear()}
             {" Roka Creativa SL · Adeje, Tenerife · Let's Rock Your Brand 🤘"}
           </p>
-          <nav className="flex gap-5">
+          <nav aria-label="Legal" className="flex gap-5">
             <Link href="/aviso-legal" className="hover:text-foreground">Aviso legal</Link>
             <Link href="/privacidad" className="hover:text-foreground">Privacidad</Link>
             <Link href="/cookies" className="hover:text-foreground">Cookies</Link>
