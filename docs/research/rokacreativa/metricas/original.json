@@ -1,0 +1,170 @@
+{
+ "/ · desktop": {
+  "kb": 1332,
+  "requests": 66,
+  "ttfb": 134,
+  "lcp": 1680,
+  "cls": 0,
+  "types": {
+   "Document": 18,
+   "Stylesheet": 12,
+   "Font": 75,
+   "Image": 685,
+   "Script": 476,
+   "Fetch": 66
+  },
+  "hosts": [
+   "www.rokacreativa.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/servicios · desktop": {
+  "kb": 879,
+  "requests": 61,
+  "ttfb": 50,
+  "lcp": 592,
+  "cls": 0,
+  "types": {
+   "Document": 19,
+   "Stylesheet": 12,
+   "Font": 75,
+   "Image": 231,
+   "Script": 476,
+   "Fetch": 66
+  },
+  "hosts": [
+   "www.rokacreativa.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/trabajos · desktop": {
+  "kb": 1564,
+  "requests": 71,
+  "ttfb": 62,
+  "lcp": 1468,
+  "cls": 0,
+  "types": {
+   "Document": 27,
+   "Font": 75,
+   "Stylesheet": 12,
+   "Script": 476,
+   "Image": 907,
+   "Fetch": 66
+  },
+  "hosts": [
+   "www.rokacreativa.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/casos-de-exito · desktop": {
+  "kb": 1649,
+  "requests": 71,
+  "ttfb": 52,
+  "lcp": 1232,
+  "cls": 0,
+  "types": {
+   "Document": 21,
+   "Stylesheet": 12,
+   "Font": 75,
+   "Image": 999,
+   "Script": 476,
+   "Fetch": 66
+  },
+  "hosts": [
+   "www.rokacreativa.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/ · mobile": {
+  "kb": 856,
+  "requests": 40,
+  "ttfb": 166,
+  "lcp": 2676,
+  "cls": 0,
+  "types": {
+   "Document": 18,
+   "Stylesheet": 12,
+   "Font": 75,
+   "Image": 296,
+   "Script": 436,
+   "Fetch": 20
+  },
+  "hosts": [
+   "www.rokacreativa.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/servicios · mobile": {
+  "kb": 742,
+  "requests": 42,
+  "ttfb": 168,
+  "lcp": 1976,
+  "cls": 0,
+  "types": {
+   "Document": 19,
+   "Stylesheet": 12,
+   "Font": 75,
+   "Image": 122,
+   "Script": 476,
+   "Fetch": 38
+  },
+  "hosts": [
+   "www.rokacreativa.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/trabajos · mobile": {
+  "kb": 907,
+  "requests": 37,
+  "ttfb": 167,
+  "lcp": 2172,
+  "cls": 0,
+  "types": {
+   "Document": 27,
+   "Stylesheet": 12,
+   "Font": 75,
+   "Image": 324,
+   "Script": 448,
+   "Fetch": 21
+  },
+  "hosts": [
+   "www.rokacreativa.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/casos-de-exito · mobile": {
+  "kb": 1246,
+  "requests": 36,
+  "ttfb": 167,
+  "lcp": 2156,
+  "cls": 0,
+  "types": {
+   "Document": 21,
+   "Stylesheet": 12,
+   "Font": 75,
+   "Image": 681,
+   "Script": 436,
+   "Fetch": 21
+  },
+  "hosts": [
+   "www.rokacreativa.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ }
+}

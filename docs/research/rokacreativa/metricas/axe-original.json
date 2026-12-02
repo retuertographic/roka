@@ -1,0 +1,57 @@
+{
+ "/": [
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "n": 1,
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "ex": [
+    ".md\\:flex"
+   ]
+  }
+ ],
+ "/servicios": [
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "n": 1,
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "ex": [
+    ".hidden"
+   ]
+  }
+ ],
+ "/trabajos": [
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "n": 1,
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "ex": [
+    ".hidden"
+   ]
+  }
+ ],
+ "/casos-de-exito": [
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "n": 1,
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "ex": [
+    ".hidden"
+   ]
+  }
+ ],
+ "/privacidad": [
+  {
+   "id": "landmark-unique",
+   "impact": "moderate",
+   "n": 1,
+   "help": "Landmarks should have a unique role or role/label/title (i.e. accessible name) combination",
+   "ex": [
+    ".hidden"
+   ]
+  }
+ ]
+}

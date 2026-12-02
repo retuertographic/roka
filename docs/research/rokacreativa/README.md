@@ -34,3 +34,18 @@ Interacciones probadas: modales de servicio, visor de trabajos (home y galería 
 
 - Vercel Analytics/Speed Insights del original no se incluyen (dependen del despliegue en Vercel).
 - El formulario necesita `RESEND_API_KEY` (y opcionalmente `CONTACT_TO`, `CONTACT_FROM`).
+
+## Optimización e informe (fase 2)
+
+- Informe: [`informe-mejoras.md`](informe-mejoras.md), versión maquetada A4 en
+  [`informe/informe.html`](informe/informe.html), [PDF](Informe-mejoras-web-Roka-Creativa.pdf) y
+  [PPTX](Informe-mejoras-web-Roka-Creativa.pptx).
+- Métricas brutas (mediana de 3 pases): [`metricas/`](metricas/) — `original.json`,
+  `optimizada.json` y auditorías axe.
+- Reproducir:
+  1. `npm run build`, copiar `public/` y `.next/static` a `.next/standalone/` y arrancar
+     `PORT=3100 node .next/standalone/server.js`.
+  2. `node scripts/measure-performance.cjs http://localhost:3100 optimizada 3` (y lo mismo con
+     `https://www.rokacreativa.com original`).
+  3. Copiar los JSON a `metricas/`, ejecutar `python3 docs/research/rokacreativa/informe/build.py`
+     e imprimir `informe.html` a PDF con Chromium (A4, sin márgenes, con fondos).

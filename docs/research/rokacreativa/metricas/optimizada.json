@@ -1,0 +1,170 @@
+{
+ "/ · desktop": {
+  "kb": 758,
+  "requests": 44,
+  "ttfb": 6,
+  "lcp": 264,
+  "cls": 0,
+  "types": {
+   "Document": 20,
+   "Font": 52,
+   "Stylesheet": 11,
+   "Image": 241,
+   "Script": 388,
+   "Fetch": 47
+  },
+  "hosts": [
+   "localhost:3100",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/servicios · desktop": {
+  "kb": 669,
+  "requests": 49,
+  "ttfb": 6,
+  "lcp": 136,
+  "cls": 0,
+  "types": {
+   "Document": 24,
+   "Stylesheet": 11,
+   "Image": 148,
+   "Font": 52,
+   "Script": 388,
+   "Fetch": 47
+  },
+  "hosts": [
+   "localhost:3100",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/trabajos · desktop": {
+  "kb": 971,
+  "requests": 54,
+  "ttfb": 6,
+  "lcp": 148,
+  "cls": 0,
+  "types": {
+   "Document": 30,
+   "Image": 444,
+   "Stylesheet": 11,
+   "Font": 52,
+   "Script": 388,
+   "Fetch": 47
+  },
+  "hosts": [
+   "localhost:3100",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/casos-de-exito · desktop": {
+  "kb": 869,
+  "requests": 48,
+  "ttfb": 7,
+  "lcp": 136,
+  "cls": 0,
+  "types": {
+   "Document": 25,
+   "Font": 52,
+   "Stylesheet": 11,
+   "Image": 347,
+   "Script": 388,
+   "Fetch": 47
+  },
+  "hosts": [
+   "localhost:3100",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/ · mobile": {
+  "kb": 484,
+  "requests": 24,
+  "ttfb": 151,
+  "lcp": 1144,
+  "cls": 0,
+  "types": {
+   "Document": 20,
+   "Stylesheet": 11,
+   "Image": 15,
+   "Script": 373,
+   "Font": 52,
+   "Fetch": 14
+  },
+  "hosts": [
+   "localhost:3100",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/servicios · mobile": {
+  "kb": 581,
+  "requests": 33,
+  "ttfb": 152,
+  "lcp": 560,
+  "cls": 0,
+  "types": {
+   "Document": 24,
+   "Stylesheet": 11,
+   "Image": 81,
+   "Script": 388,
+   "Font": 52,
+   "Fetch": 26
+  },
+  "hosts": [
+   "localhost:3100",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/trabajos · mobile": {
+  "kb": 679,
+  "requests": 29,
+  "ttfb": 151,
+  "lcp": 812,
+  "cls": 0,
+  "types": {
+   "Document": 30,
+   "Stylesheet": 11,
+   "Image": 185,
+   "Script": 386,
+   "Font": 52,
+   "Fetch": 14
+  },
+  "hosts": [
+   "localhost:3100",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/casos-de-exito · mobile": {
+  "kb": 741,
+  "requests": 28,
+  "ttfb": 151,
+  "lcp": 1000,
+  "cls": 0,
+  "types": {
+   "Document": 25,
+   "Stylesheet": 11,
+   "Image": 265,
+   "Script": 374,
+   "Font": 52,
+   "Fetch": 14
+  },
+  "hosts": [
+   "localhost:3100",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ }
+}
