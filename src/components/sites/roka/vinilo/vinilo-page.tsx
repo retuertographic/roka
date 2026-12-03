@@ -108,7 +108,7 @@ function StudioLink({ children, variant = "solid" }: { children: React.ReactNode
 
 export function ViniloPage() {
   return (
-    <main className="flex-1 pt-16">
+    <main className="flex-1 overflow-x-clip pt-16">
       <div className="mx-auto w-full max-w-6xl px-4 pt-8">
         <Breadcrumbs items={[{ label: "Vinilo por metros" }]} />
       </div>

@@ -76,7 +76,7 @@ function Choice({
 export function PrintConfigurator({ product }: { product: PrintProduct }) {
   const id = useId()
   const [variantId, setVariantId] = useState(product.variants[0]?.id ?? "")
-  const [quantityText, setQuantityText] = useState(String(PRINT_MINIMUM))
+  const [quantityText, setQuantityText] = useState(String(product.variants[0]?.prices[0]?.quantity ?? PRINT_MINIMUM))
   const [design, setDesign] = useState<DesignChoice>("ready")
   const [customFormat, setCustomFormat] = useState("")
 

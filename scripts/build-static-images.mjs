@@ -13,8 +13,8 @@ async function* walk(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name)
     if (e.isDirectory()) {
-      if (p !== OUT) yield* walk(p)
-    } else if (/\.(jpe?g|png)$/i.test(e.name)) yield p
+      if (p !== OUT && e.name !== "estudio-vinilo") yield* walk(p)
+    } else if (/\.(jpe?g|png|webp)$/i.test(e.name)) yield p
   }
 }
 

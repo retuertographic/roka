@@ -63,7 +63,7 @@ export function ViniloMockup({ studioUrl }: { studioUrl: string }) {
       className="relative mx-auto w-full max-w-xl"
       aria-label="Vista ilustrativa del estudio de vinilo: diseños con medidas reales organizados en un rollo de 60 centímetros"
     >
-      <div aria-hidden="true" className="absolute -inset-8 -z-10 rounded-full bg-white/[0.04] blur-3xl" />
+      <div aria-hidden="true" className="absolute -inset-4 -z-10 rounded-full sm:-inset-8 bg-white/[0.04] blur-3xl" />
       <a
         href={studioUrl}
         target="_blank"
