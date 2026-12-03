@@ -44,12 +44,22 @@ export function ServicioSection({ servicio: s }: { servicio: Servicio }) {
               ))}
             </div>
           )}
-          <Link
-            href={`/trabajos#${s.categorias[0]}`}
-            className="mt-4 inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            Ver estos trabajos en el portfolio <ArrowRightIcon className="size-3.5" />
-          </Link>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2">
+            {s.pagina && (
+              <Link
+                href={s.pagina.href}
+                className="inline-flex items-center gap-1 text-sm font-medium text-foreground underline-offset-4 hover:underline"
+              >
+                {s.pagina.label} <ArrowRightIcon className="size-3.5" />
+              </Link>
+            )}
+            <Link
+              href={`/trabajos#${s.categorias[0]}`}
+              className="inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              Ver estos trabajos en el portfolio <ArrowRightIcon className="size-3.5" />
+            </Link>
+          </div>
         </div>
       </section>
     </Reveal>

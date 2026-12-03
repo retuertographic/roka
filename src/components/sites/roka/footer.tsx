@@ -39,22 +39,22 @@ export function Footer() {
             <h3 className="font-heading text-sm font-semibold tracking-widest uppercase">Servicios</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
               <li>
-                <Link href="/servicios" className="transition-colors hover:text-foreground">Diseño gráfico & Branding</Link>
+                <Link href="/diseno-grafico" className="transition-colors hover:text-foreground">Diseño gráfico & Branding</Link>
               </li>
               <li>
-                <Link href="/servicios" className="transition-colors hover:text-foreground">Cartelería & Vinilos</Link>
+                <Link href="/soportes-publicitarios" className="transition-colors hover:text-foreground">Soportes publicitarios</Link>
               </li>
               <li>
-                <Link href="/servicios" className="transition-colors hover:text-foreground">Rotulación de vehículos</Link>
+                <Link href="/rotulacion" className="transition-colors hover:text-foreground">Rotulación y publicidad</Link>
               </li>
               <li>
-                <Link href="/servicios" className="transition-colors hover:text-foreground">Imprenta</Link>
+                <Link href="/imprenta" className="transition-colors hover:text-foreground">Imprenta</Link>
               </li>
               <li>
-                <Link href="/servicios" className="transition-colors hover:text-foreground">Desarrollo web</Link>
+                <Link href="/vinilo-por-metros" className="transition-colors hover:text-foreground">Vinilo por metros</Link>
               </li>
               <li>
-                <Link href="/servicios" className="transition-colors hover:text-foreground">3D & Realidad Virtual</Link>
+                <Link href="/servicios" className="transition-colors hover:text-foreground">Todos los servicios</Link>
               </li>
             </ul>
           </div>

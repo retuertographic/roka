@@ -2,17 +2,11 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { MenuIcon } from "lucide-react"
+import { ChevronDownIcon, MenuIcon } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
-
-const links = [
-  { href: "/servicios", label: "Servicios" },
-  { href: "/trabajos", label: "Trabajos" },
-  { href: "/casos-de-exito", label: "Casos de éxito" },
-  { href: "/#contacto", label: "Contacto" },
-]
+import { NAV_LINKS, SERVICIOS_MENU } from "./nav-links"
 
 export function Navbar() {
   return (
@@ -29,7 +23,33 @@ export function Navbar() {
           />
         </Link>
         <nav aria-label="Principal" className="hidden items-center gap-8 md:flex">
-          {links.map((l) => (
+          {/* Desplegable de servicios: se abre al pasar el ratón o al enfocar con teclado */}
+          <div className="group relative">
+            <Link
+              href="/servicios"
+              className="flex items-center gap-1 text-sm text-muted-foreground transition-colors group-focus-within:text-foreground hover:text-foreground"
+              aria-haspopup="true"
+            >
+              Servicios
+              <ChevronDownIcon className="size-3.5 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" />
+            </Link>
+            <div className="invisible absolute top-full left-1/2 w-80 -translate-x-1/2 pt-4 opacity-0 transition-all group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <ul className="rounded-xl border border-white/10 bg-background/95 p-2 shadow-2xl backdrop-blur-md">
+                {SERVICIOS_MENU.map((s) => (
+                  <li key={s.href}>
+                    <Link
+                      href={s.href}
+                      className="block rounded-lg px-3 py-2.5 transition-colors hover:bg-white/5 focus-visible:bg-white/5"
+                    >
+                      <span className="block text-sm font-medium">{s.label}</span>
+                      <span className="block text-xs text-muted-foreground">{s.detail}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          {NAV_LINKS.map((l) => (
             <Link
               key={l.href}
               href={l.href}
@@ -51,10 +71,17 @@ export function Navbar() {
               </Button>
             }
           />
-          <SheetContent side="right" className="w-64">
+          <SheetContent side="right" className="w-72 overflow-y-auto">
             <SheetTitle className="sr-only">Menú</SheetTitle>
-            <nav aria-label="Menú móvil" className="mt-12 flex flex-col gap-6 px-4">
-              {links.map((l) => (
+            <nav aria-label="Menú móvil" className="mt-12 flex flex-col gap-5 px-4 pb-8">
+              <p className="font-heading text-xs tracking-widest text-muted-foreground uppercase">Servicios</p>
+              {SERVICIOS_MENU.map((s) => (
+                <Link key={s.href} href={s.href} className="-mt-2 text-base font-medium">
+                  {s.label}
+                </Link>
+              ))}
+              <span className="h-px bg-white/10" />
+              {NAV_LINKS.map((l) => (
                 <Link key={l.href} href={l.href} className="text-lg font-medium">
                   {l.label}
                 </Link>

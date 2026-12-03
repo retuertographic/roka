@@ -10,7 +10,9 @@ PUBLIC = os.path.join(ROOT, "public")
 OUT = os.path.join(ROOT, "src/components/sites/roka/data/image-sizes.ts")
 
 sizes = {}
-for root, _, files in os.walk(PUBLIC):
+SKIP = {"_img", "estudio-vinilo"}  # variantes generadas en el build y estudio estático
+for root, dirs, files in os.walk(PUBLIC):
+    dirs[:] = [d for d in dirs if d not in SKIP]
     for f in files:
         if f.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
             p = os.path.join(root, f)

@@ -83,7 +83,16 @@ export function Services() {
                     </div>
                   )}
                   <div className="flex flex-wrap gap-3 pt-1">
-                    <Button nativeButton={false} render={<Link href="/trabajos" />}>
+                    {s.pagina && (
+                      <Button nativeButton={false} render={<Link href={s.pagina.href} />}>
+                        {s.pagina.label}
+                      </Button>
+                    )}
+                    <Button
+                      variant={s.pagina ? "outline" : "default"}
+                      nativeButton={false}
+                      render={<Link href="/trabajos" />}
+                    >
                       Ver trabajos reales
                     </Button>
                     <Button variant="outline" nativeButton={false} render={<Link href="/#contacto" />}>

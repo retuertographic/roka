@@ -21,12 +21,15 @@ export type Servicio = {
   incluye: string[]
   /** Categorías del portfolio que ilustran el servicio. */
   categorias: Categoria[]
+  /** Página propia del servicio (con precios o más detalle), si existe. */
+  pagina?: { href: string; label: string }
 }
 
 export const servicios: Servicio[] = [
   {
     icon: PaletteIcon,
     titulo: "Diseño gráfico & Branding",
+    pagina: { href: "/diseno-grafico", label: "Ver diseño gráfico" },
     resumen: "Logotipos, identidad visual y piezas gráficas que impactan.",
     detalle:
       "Tu marca es lo primero que la gente ve y lo último que olvida. Creamos o renovamos tu identidad completa: el logotipo, los colores, las tipografías y las normas de uso, para que todo lo tuyo — desde la tarjeta hasta la furgoneta — se reconozca al primer golpe de vista.",
@@ -41,6 +44,7 @@ export const servicios: Servicio[] = [
   {
     icon: PrinterIcon,
     titulo: "Imprenta",
+    pagina: { href: "/imprenta", label: "Ver precios de imprenta" },
     resumen: "Todo lo que necesites imprimir, en alta calidad.",
     detalle:
       "Del diseño al papel sin intermediarios. Cuidamos el acabado (laminados, troqueles, gramajes) porque una pieza bien impresa habla bien de tu negocio antes de que abras la boca.",
@@ -57,6 +61,7 @@ export const servicios: Servicio[] = [
   {
     icon: StickerIcon,
     titulo: "Cartelería",
+    pagina: { href: "/vinilo-por-metros", label: "Pedir vinilo por metros" },
     resumen: "Carteles y soportes que hablan fuerte y claro.",
     detalle:
       "Desde un cartel para tu mostrador hasta la lona de una fachada entera o un rótulo luminoso que se vea de noche: diseñamos, imprimimos e instalamos, sin que tengas que coordinar a nadie más.",
@@ -72,6 +77,7 @@ export const servicios: Servicio[] = [
   {
     icon: CarFrontIcon,
     titulo: "Rotulación",
+    pagina: { href: "/rotulacion", label: "Ver rotulación y publicidad" },
     resumen: "Vehículos, locales y fachadas que no pasan desapercibidos.",
     detalle:
       "Tu vehículo o tu local trabajan de valla publicitaria las 24 horas si van bien vestidos. Rotulamos coches, furgonetas, flotas — y hasta helicópteros — además de fachadas, interiores y señalética completa.",
@@ -93,6 +99,7 @@ export const servicios: Servicio[] = [
   {
     icon: FlagIcon,
     titulo: "Soportes & Displays",
+    pagina: { href: "/soportes-publicitarios", label: "Ver soportes publicitarios" },
     resumen:
       "Tu marca plantada donde haga falta: ferias, eventos y punto de venta.",
     detalle:
