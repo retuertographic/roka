@@ -137,7 +137,7 @@ export function ViniloMockup({ studioUrl }: { studioUrl: string }) {
                 <div className="absolute top-[4%] left-[4%] w-[44%]">
                   <Sticker />
                   <span className="absolute inset-0 rounded-full border border-dashed border-[#3b82f6]" aria-hidden="true" />
-                  <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded bg-[#3b82f6] px-1 text-[7px] whitespace-nowrap text-white">
+                  <span className="absolute -bottom-3 left-1/2 -translate-x-1/2 rounded bg-[#2563eb] px-1 text-[7px] whitespace-nowrap text-white">
                     20 × 20 cm
                   </span>
                 </div>

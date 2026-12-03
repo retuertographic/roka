@@ -5,7 +5,8 @@ const { chromium } = require('playwright');
 const fs = require('fs');
 const [,, base, label, passesArg] = process.argv;
 const passes = +(passesArg || 3);
-const pages = ['/', '/servicios', '/trabajos', '/casos-de-exito'];
+// Rutas a medir: PAGES="/,/servicios/" para cambiarlas (p. ej. con barra final en GitHub Pages).
+const pages = process.env.PAGES ? process.env.PAGES.split(',') : ['/', '/servicios', '/trabajos', '/casos-de-exito'];
 // Móvil: 4G (150 ms de latencia, 10 Mbit/s) y CPU ralentizada ×4.
 const profiles = {
   desktop: { viewport: { width: 1440, height: 900 }, cpu: 1, net: null },

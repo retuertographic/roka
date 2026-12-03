@@ -36,7 +36,7 @@ export function Footer() {
             </div>
           </div>
           <div>
-            <h3 className="font-heading text-sm font-semibold tracking-widest uppercase">Servicios</h3>
+            <h2 className="font-heading text-sm font-semibold tracking-widest uppercase">Servicios</h2>
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
               <li>
                 <Link href="/diseno-grafico" className="transition-colors hover:text-foreground">Diseño gráfico & Branding</Link>
@@ -59,7 +59,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="font-heading text-sm font-semibold tracking-widest uppercase">Empresa</h3>
+            <h2 className="font-heading text-sm font-semibold tracking-widest uppercase">Empresa</h2>
             <ul className="mt-4 space-y-2.5 text-sm text-muted-foreground">
               <li>
                 <Link href="/trabajos" className="transition-colors hover:text-foreground">Trabajos</Link>
@@ -82,7 +82,7 @@ export function Footer() {
             </ul>
           </div>
           <div>
-            <h3 className="font-heading text-sm font-semibold tracking-widest uppercase">Contacto</h3>
+            <h2 className="font-heading text-sm font-semibold tracking-widest uppercase">Contacto</h2>
             <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
               <li className="flex items-start gap-2.5">
                 <MapPinIcon className="mt-0.5 size-4 shrink-0" />

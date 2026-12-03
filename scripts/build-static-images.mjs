@@ -7,7 +7,7 @@ import sharp from "sharp"
 
 const PUBLIC = path.resolve("public")
 const OUT = path.join(PUBLIC, "_img")
-export const WIDTHS = [384, 640, 828, 1080, 1600, 1920]
+export const WIDTHS = [384, 640, 828, 1080, 1200, 1600, 1920]
 
 async function* walk(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
