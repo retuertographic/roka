@@ -53,7 +53,7 @@ const vinilo = [
 const checks = [
   {
     title: "El fondo, transparente.",
-    text: "El estudio no añade fondo. Si tu imagen lo tiene, se imprimirá: usa «Eliminar fondo» y revisa el recorte, que también marca el corte de contorno.",
+    text: "El estudio no añade fondo. Si tu imagen lo tiene, se imprimirá: sube el diseño en PNG sin fondo, porque su contorno marca el corte.",
   },
   {
     title: "El tamaño, bien pensado.",
@@ -68,7 +68,7 @@ const checks = [
 const faqs = [
   {
     q: "¿Qué archivos puedo subir?",
-    a: "PNG, JPG o WebP, de hasta 30 MB por imagen y 32 megapíxeles. El PNG transparente es la mejor opción si tu diseño ya está preparado. Las imágenes opacas conservan su fondo; puedes quitarlo con «Eliminar fondo» dentro del estudio.",
+    a: "PNG, JPG o WebP, de hasta 30 MB por imagen y 32 megapíxeles. El PNG transparente es la mejor opción si tu diseño ya está preparado. Las imágenes opacas conservan su fondo y se imprime tal cual; si no lo quieres, envíanos el PNG sin fondo o pídenos que lo preparemos.",
   },
   {
     q: "¿Qué anchos de vinilo hay?",

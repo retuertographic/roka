@@ -1,5 +1,5 @@
 import {usedLength} from './nesting.mjs';
-import {resolutionStatus,applyAlphaMatte,GOOD_DPI} from './quality.mjs';
+import {resolutionStatus,GOOD_DPI} from './quality.mjs';
 import {DPI,SHEET_WIDTH,ROLL_WIDTHS,MAX_LENGTH,setSheetWidth,px,clamp,bounds,validate,pack} from './core.mjs';
 import {encodePNG} from './png.mjs';
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
@@ -127,7 +127,7 @@ function renderAssets(){
 }
 function renderInspector(){
   const i=selectedItem();$('#selectionControls').hidden=!i;$('#noSelection').hidden=!!i;
-  for(const id of ['duplicate','rotate','rotateInspector','removeBackground','remove'])$('#'+id).disabled=!i||busy;
+  for(const id of ['duplicate','rotate','rotateInspector','remove'])$('#'+id).disabled=!i||busy;
   if(!i)return;const a=assets.get(i.assetId),dpi=effectiveDPI(i);
   $('#selectionName').textContent=a.name+(i.rotation?` · giro ${i.rotation}°`:'');
   for(const [id,k] of [['itemWidth','w'],['itemHeight','h'],['itemX','x'],['itemY','y']])$('#'+id).value=Number(i[k].toFixed(2));
@@ -137,7 +137,7 @@ function renderInspector(){
   const label=document.createElement('strong'),detail=document.createElement('span');
   label.textContent=quality.label;detail.textContent=`${Math.round(dpi)} ppp de origen · ${quality.hint}`;
   $('#quality').append(label,detail);
-  $('#backgroundInfo').textContent=a.transparent?'✓ La imagen contiene transparencia.':'Fondo opaco · puedes quitarlo con «Eliminar fondo».';
+  $('#backgroundInfo').textContent=a.transparent?'✓ La imagen contiene transparencia.':'Fondo opaco · se imprimirá. Para el corte de contorno, sube un PNG sin fondo.';
 }
 function renderAll(){
   if(!busy&&nestingReportSnapshot&&nestingReportSnapshot!==getSnapshot()){$('#nestingStatus').hidden=true;nestingReportSnapshot=null;}
@@ -280,7 +280,7 @@ function exportIssues(){
   const issues=[];if(v.outside.length)issues.push({error:true,text:`${v.outside.length} diseño(s) fuera de la plancha. Corrige las posiciones o el largo antes de exportar.`});
   if(v.collisions.length)issues.push({error:true,text:'Hay diseños superpuestos. Sepáralos antes de exportar para no imprimirlos unidos.'});
   if(low.length)issues.push({text:`${low.length} diseño(s) con menos de ${GOOD_DPI} ppp de origen. Exportar a ${DPI} ppp no añade detalle.`});
-  if(opaque.length)issues.push({text:`${opaque.length} diseño(s) tienen fondo opaco. El PNG conserva ese fondo y se imprimirá. Usa «Eliminar fondo» en el paso 02.`});
+  if(opaque.length)issues.push({text:`${opaque.length} diseño(s) tienen fondo opaco. El PNG conserva ese fondo y se imprimirá. Si no lo quieres, sube esos diseños en PNG sin fondo.`});
   return issues;
 }
 $('#exportSheet').onclick=()=>{
@@ -343,87 +343,3 @@ $('#projectFile').onchange=async e=>{
 window.addEventListener('beforeunload',e=>{if(dirty&&items.length){e.preventDefault();e.returnValue='';}});
 let resizeTimer;window.addEventListener('resize',()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(renderSheet,120);});
 renderAll();
-// Background removal is transactional: cancelling never changes an asset or history.
-let backgroundWorker=null,backgroundTarget=null,backgroundResult=null,backgroundTimeout;
-function drawBackgroundPreview(id,source){
-  const c=$(id),factor=Math.min(1,600/source.width,600/source.height);
-  c.width=Math.max(1,Math.round(source.width*factor));c.height=Math.max(1,Math.round(source.height*factor));
-  c.getContext('2d').drawImage(source,0,0,c.width,c.height);
-}
-function stopBackgroundWorker(){
-  clearTimeout(backgroundTimeout);backgroundWorker?.terminate();backgroundWorker=null;
-}
-function closeBackground(){
-  stopBackgroundWorker();backgroundResult=null;backgroundTarget=null;
-  $('#backgroundDialog').close();
-}
-$('#backgroundClose').onclick=$('#backgroundCancel').onclick=closeBackground;
-$('#backgroundDialog').addEventListener('cancel',e=>{e.preventDefault();closeBackground();});
-$('#removeBackground').onclick=()=>{
-  const item=selectedItem();if(!item||busy)return;
-  backgroundTarget={itemId:item.id,assetId:item.assetId};backgroundResult=null;
-  drawBackgroundPreview('#backgroundBefore',assets.get(item.assetId).canvas);
-  const after=$('#backgroundAfter');after.width=1;after.height=1;after.hidden=true;
-  $('#backgroundPlaceholder').hidden=false;
-  for(const id of ['backgroundProgress','backgroundError','backgroundApply','backgroundReview'])$('#'+id).hidden=true;
-  $('#backgroundStart').hidden=false;$('#backgroundStart').disabled=false;
-  $('#backgroundDialog').showModal();
-};
-function backgroundFailure(message){
-  stopBackgroundWorker();$('#backgroundProgress').hidden=true;
-  $('#backgroundError').textContent=message;$('#backgroundError').hidden=false;
-  $('#backgroundStart').hidden=false;$('#backgroundStart').disabled=false;
-}
-$('#backgroundStart').onclick=()=>{
-  if(backgroundWorker||!backgroundTarget)return;
-  $('#backgroundError').hidden=true;$('#backgroundProgress').hidden=false;$('#backgroundStart').disabled=true;
-  const progress=$('#backgroundProgress progress');progress.removeAttribute('value');
-  $('#backgroundStatus').textContent='Preparando la herramienta… Puedes cancelar cuando quieras.';
-  try{
-    const source=assets.get(backgroundTarget.assetId).canvas;
-    // Only the mask is inferred at a bounded size. Original print pixels remain intact.
-    const factor=Math.min(1,1536/Math.max(source.width,source.height));
-    const input=makeCanvas(Math.max(1,Math.round(source.width*factor)),Math.max(1,Math.round(source.height*factor)));
-    input.getContext('2d').drawImage(source,0,0,input.width,input.height);
-    const pixels=input.getContext('2d').getImageData(0,0,input.width,input.height);
-    backgroundWorker=new Worker(new URL('./background-worker.mjs',import.meta.url),{type:'module'});
-    backgroundTimeout=setTimeout(()=>backgroundFailure('Este dispositivo está tardando demasiado. Tu original sigue intacto. Puedes reintentarlo en un ordenador.'),240000);
-    backgroundWorker.onerror=()=>backgroundFailure('No se pudo cargar la herramienta. Comprueba tu conexión y vuelve a intentarlo. Tu original sigue intacto.');
-    backgroundWorker.onmessage=({data})=>{
-      if(data.type==='progress'){
-        $('#backgroundStatus').textContent=data.label+(Number.isFinite(data.value)?` · ${data.value}%`:'');
-        if(Number.isFinite(data.value))progress.value=data.value;else progress.removeAttribute('value');
-      }else if(data.type==='error'){
-        console.warn('Background removal:',data.message);
-        backgroundFailure('No se pudo completar el recorte en este dispositivo. Comprueba la conexión o prueba en un ordenador. Tu original sigue intacto.');
-      }else if(data.type==='result'){
-        try{
-          if(data.channels!==4)throw new Error('Formato de máscara no válido.');
-          const matte=makeCanvas(data.width,data.height);
-          matte.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(data.pixels),data.width,data.height),0,0);
-          const full=makeCanvas(source.width,source.height),ctx=full.getContext('2d');
-          ctx.drawImage(matte,0,0,full.width,full.height);
-          const original=source.getContext('2d').getImageData(0,0,source.width,source.height);
-          const mask=ctx.getImageData(0,0,full.width,full.height);
-          ctx.putImageData(new ImageData(applyAlphaMatte(original.data,mask.data),full.width,full.height),0,0);
-          backgroundResult=full;drawBackgroundPreview('#backgroundAfter',full);
-          $('#backgroundAfter').hidden=false;$('#backgroundPlaceholder').hidden=true;
-          $('#backgroundProgress').hidden=true;$('#backgroundStart').hidden=true;
-          $('#backgroundApply').hidden=false;$('#backgroundReview').hidden=false;
-          stopBackgroundWorker();
-        }catch{backgroundFailure('No se pudo preparar la vista previa. Tu original sigue intacto. Prueba con una imagen más pequeña.');}
-      }
-    };
-    backgroundWorker.postMessage({pixels:pixels.data.buffer,width:input.width,height:input.height},[pixels.data.buffer]);
-  }catch{backgroundFailure('Este navegador no pudo iniciar el recorte. Tu original sigue intacto. Prueba con un navegador actualizado.');}
-};
-$('#backgroundApply').onclick=()=>{
-  const item=items.find(i=>i.id===backgroundTarget?.itemId);
-  if(!item||!backgroundResult||item.assetId!==backgroundTarget.assetId)return;
-  try{
-    const original=assets.get(item.assetId);
-    const cutout=registerAsset(backgroundResult,original.name+' · sin fondo',original.sourceWidth,original.sourceHeight);
-    remember();item.assetId=cutout.id;selected=item.id;
-    closeBackground();renderAll();toast('Fondo eliminado. Puedes recuperar el original con Deshacer.');
-  }catch(e){$('#backgroundError').textContent=e.message;$('#backgroundError').hidden=false;}
-};

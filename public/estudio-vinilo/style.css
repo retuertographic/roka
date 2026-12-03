@@ -211,20 +211,6 @@ progress{width:100%;height:8px;accent-color:#fafafa}
 .success-text{color:#86efac;font-size:13px;margin-top:20px}
 #exportDone a.secondary,#exportDone a.text-btn{font-size:12px}
 #whatsappExport{margin-left:10px}
-#backgroundDialog{max-width:760px}
-#backgroundDialog h2{margin-bottom:12px}
-.background-description{font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:20px;max-width:600px}
-.background-comparison{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.background-comparison figure{margin:0;min-width:0}
-.background-comparison figcaption{display:flex;justify-content:space-between;gap:8px;font-size:10px;font-weight:700;letter-spacing:.1em;margin-bottom:8px}
-.background-comparison figcaption span{letter-spacing:0;font-weight:400;color:var(--muted)}
-.background-comparison figure>div{height:240px;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;padding:12px}
-.background-comparison canvas{max-width:100%;max-height:100%;object-fit:contain}
-#backgroundPlaceholder{font-size:12px;color:#525252;text-align:center}
-.background-actions{display:flex;justify-content:flex-end;gap:12px;margin-top:22px}
-#backgroundProgress{padding:18px 0 0}
-#backgroundStatus{font-size:12px;margin:8px 0;color:var(--muted)}
-#backgroundReview{font-size:12px;margin-top:16px}
 
 @media(min-width:1450px){.workspace{grid-template-columns:330px 1fr}.panel-section{padding:23px}.viewport{height:720px}.intro{padding-top:48px}}
 @media(max-width:1100px){main{padding:0 3%}.header{padding:0 3%}.workspace{grid-template-columns:270px minmax(0,1fr);gap:14px}.panel-section{padding:16px}.editor-toolbar{padding:12px;flex-wrap:wrap}.tools{margin-left:auto;gap:1px}.small-note{display:none}.export-bar{flex-wrap:wrap;padding:16px}.export-button{width:100%}.bottom-notes{gap:16px}.toolbar-group{gap:6px}.spec{width:280px;gap:18px}.spec strong{font-size:48px}}
@@ -238,6 +224,6 @@ progress{width:100%;height:8px;accent-color:#fafafa}
  .bottom-notes{flex-direction:column;gap:9px;margin:22px 0;align-items:center}
  .handoff{padding:28px 0;align-items:flex-start;flex-direction:column}.handoff h2{font-size:27px}.handoff p br{display:none}
  footer{flex-wrap:wrap}footer>span:nth-child(2){display:none}
- dialog{padding:26px 20px}.background-comparison{gap:10px}.background-comparison figure>div{height:170px}.background-comparison figcaption{flex-direction:column;gap:2px;font-size:9px}#backgroundDialog h2{font-size:24px}.background-actions{flex-wrap:wrap}
+ dialog{padding:26px 20px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
