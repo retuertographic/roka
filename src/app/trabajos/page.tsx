@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/sites/roka/page-header"
 import { TrabajosGallery } from "@/components/sites/roka/trabajos-gallery"
 
 const description =
-  "Portfolio real de Roka Creativa: rotulación de vehículos y helicópteros, lonas, señalética, murales, imprenta y branding para clientes de Tenerife."
+  "Portfolio real de Roka Creativa: rotulación de vehículos y helicópteros, lonas, señalética, murales, imprenta y branding para clientes de Tenerife. Filtra por categoría."
 
 export const metadata: Metadata = {
   title: { absolute: "Trabajos | Roka Creativa — Rotulación, imprenta y diseño en Tenerife Sur" },
@@ -21,7 +21,7 @@ export default function TrabajosPage() {
       <JsonLd data={breadcrumb("Trabajos", "/trabajos")} />
       <PageHeader eyebrow="Portfolio" title="Trabajos">
         Del helicóptero al flyer: una muestra real de lo que sale de nuestro taller para marcas de
-        todo Tenerife.
+        todo Tenerife. Filtra por categoría y amplía cada foto para ver los detalles.
       </PageHeader>
       <TrabajosGallery trabajos={trabajos} />
     </main>
