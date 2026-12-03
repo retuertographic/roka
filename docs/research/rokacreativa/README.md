@@ -49,3 +49,14 @@ Interacciones probadas: modales de servicio, visor de trabajos (home y galería 
      `https://www.rokacreativa.com original`).
   3. Copiar los JSON a `metricas/`, ejecutar `python3 docs/research/rokacreativa/informe/build.py`
      e imprimir `informe.html` a PDF con Chromium (A4, sin márgenes, con fondos).
+
+## Informe de situación, mejoras y novedades (fase 3)
+
+- Tres estados (situación actual → mejoras → novedades): [`informe/informe-novedades.html`](informe/informe-novedades.html),
+  [PDF](Informe-situacion-mejoras-novedades-Roka-Creativa.pdf) y
+  [PPTX](Informe-situacion-mejoras-novedades-Roka-Creativa.pptx).
+- Métricas de la web publicada en roka.retuertographicdesign.com: `metricas/publicada.json` (páginas existentes),
+  `metricas/novedades.json` (páginas nuevas) y `metricas/axe-novedades.json`.
+- Reproducir: `PAGES="/,/servicios/,/trabajos/,/casos-de-exito/" node scripts/measure-performance.cjs https://roka.retuertographicdesign.com publicada 3`
+  (y lo mismo con las rutas nuevas y la etiqueta `novedades`), copiar los JSON a `metricas/` y ejecutar
+  `python3 docs/research/rokacreativa/informe/build_novedades.py`.

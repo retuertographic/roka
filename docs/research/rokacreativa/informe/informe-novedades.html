@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Situación, mejoras y novedades · Web Roka Creativa · Retuerto Graphic Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+:root { --acc:#0A0A0A; --acc-d:#0A0A0A; --ink:#0A0A0A; --ink2:#3F4247; --muted:#6B7079; --gray:#F3F3F4; --line:#E2E3E5; --orig:#B9BEC5; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #e9eaec; }
+body { font-family: "Figtree", system-ui, sans-serif; color: var(--ink2); font-size: 9.6pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; background: #fff; margin: 0 auto 10mm; page-break-after: always; break-after: page; }
+@media print { html, body { background: #fff; } .page { margin: 0; } }
+h1, h2, h3, h4, .kpi b { font-family: "Space Grotesk", sans-serif; color: var(--ink); font-weight: 600; }
+b, strong { color: var(--ink); font-weight: 600; }
+.eyebrow { font-family: "Figtree", sans-serif; font-weight: 600; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--acc-d); margin-bottom: 2.5mm; }
+.eyebrow.mt { margin-top: 9mm; }
+h2 { font-size: 19pt; line-height: 1.2; margin-bottom: 4mm; }
+h3 { font-size: 11pt; margin-bottom: 2mm; }
+.intro { font-size: 10.5pt; color: var(--ink2); margin-bottom: 6mm; max-width: 160mm; }
+/* header / footer */
+.ph { position: absolute; top: 0; left: 0; right: 0; height: 20mm; padding: 0 18mm; display: flex; align-items: center; justify-content: space-between; border-bottom: 1.2mm solid var(--acc); }
+.ph img { height: 9mm; }
+.ph span { font-size: 8pt; color: var(--muted); letter-spacing: .02em; }
+.pc { position: absolute; top: 29mm; left: 18mm; right: 18mm; bottom: 20mm; }
+.pf { position: absolute; left: 18mm; right: 18mm; bottom: 8mm; display: flex; justify-content: space-between; align-items: center; border-top: .3mm solid var(--line); padding-top: 2.5mm; font-size: 7pt; color: var(--muted); }
+.pf b { font-family: "Space Grotesk"; font-size: 9pt; color: var(--ink); }
+/* cover */
+.cover-top { position: absolute; top: 18mm; left: 18mm; right: 18mm; display: flex; justify-content: space-between; align-items: flex-start; }
+.cover-logo { height: 15mm; }
+.cover-meta { text-align: right; font-size: 8.5pt; color: var(--muted); line-height: 1.4; }
+.cover-meta b { color: var(--ink); }
+.cover-title { position: absolute; top: 52mm; left: 18mm; right: 18mm; }
+.cover h1 { font-size: 34pt; line-height: 1.08; letter-spacing: -.01em; margin-bottom: 6mm; }
+.cover h1 span { color: var(--muted); }
+.lead { font-size: 11.5pt; line-height: 1.5; color: var(--ink2); max-width: 140mm; }
+.cover-shots { position: absolute; top: 132mm; left: 18mm; right: 18mm; height: 100mm; }
+.shot-desk { position: absolute; left: 0; top: 0; width: 150mm; border-radius: 2.5mm; overflow: hidden; box-shadow: 0 3mm 9mm rgba(0,0,0,.18); background: #fff; }
+.bar3 { height: 6mm; background: var(--gray); display: flex; align-items: center; gap: 1.4mm; padding: 0 3mm; }
+.bar3 i { width: 2mm; height: 2mm; border-radius: 50%; background: #c9cdd1; }
+.bar3 span { margin-left: 4mm; font-size: 6.5pt; color: var(--muted); background: #fff; border-radius: 1mm; padding: .4mm 3mm; }
+.shot-desk img { display: block; width: 100%; }
+.shot-mob { position: absolute; right: 2mm; top: 22mm; width: 38mm; height: 82mm; border: 1.6mm solid var(--ink); border-radius: 5mm; overflow: hidden; box-shadow: 0 3mm 9mm rgba(0,0,0,.25); background: #fff; }
+.shot-mob img { display: block; width: 100%; }
+.cover-bottom { position: absolute; left: 18mm; right: 18mm; bottom: 22mm; display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; border-top: .3mm solid var(--line); padding-top: 6mm; }
+.cover-bottom small { display: block; font-size: 7.5pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 2.5mm; font-weight: 600; }
+.client-logo { height: 13mm; }
+.cover-bottom strong { display: block; font-family: "Space Grotesk"; font-size: 11pt; margin-bottom: 1mm; }
+.cover-bottom span { font-size: 8.5pt; color: var(--ink2); line-height: 1.5; }
+.cover-band { position: absolute; left: 0; right: 0; bottom: 0; height: 9mm; background: var(--acc); }
+/* kpis */
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4mm; margin: 2mm 0 9mm; }
+.kpi { background: var(--gray); border-top: 1.2mm solid var(--acc); padding: 5mm 4mm 4.5mm; }
+.kpi b { display: block; font-size: 22pt; line-height: 1; margin-bottom: 2.5mm; }
+.kpi span { font-size: 8.3pt; line-height: 1.4; color: var(--ink2); display: block; }
+.cols2 { display: grid; grid-template-columns: 1.15fr 1fr; gap: 9mm; }
+ul.ticks { list-style: none; }
+ul.ticks li { position: relative; padding-left: 6mm; margin-bottom: 2.4mm; }
+ul.ticks li::before { content: ""; position: absolute; left: 0; top: 1.3mm; width: 3.2mm; height: 1.8mm; border-left: .6mm solid var(--acc-d); border-bottom: .6mm solid var(--acc-d); transform: rotate(-45deg); }
+.method { background: var(--gray); padding: 5mm; border-radius: 1mm; }
+.method p { margin-bottom: 2mm; }
+.method ul { padding-left: 4.5mm; margin-bottom: 2.5mm; }
+.method li { margin-bottom: 1mm; }
+.note { font-size: 8pt; color: var(--muted); }
+/* charts */
+.legend { display: flex; gap: 7mm; font-size: 8.5pt; color: var(--ink2); margin-bottom: 4mm; }
+.legend span { display: inline-flex; align-items: center; gap: 2mm; }
+.sw { display: inline-block; width: 6mm; height: 2.4mm; border-radius: .6mm; }
+.sw.o { background: var(--orig); } .sw.n { background: var(--acc-d); }
+.chart-title { font-family: "Figtree"; font-weight: 600; font-size: 9pt; color: var(--ink); margin: 3mm 0 2mm; }
+.chart { margin-bottom: 7mm; }
+.chart-plot { position: relative; padding: 0 0 7mm 38mm; }
+.chart-grid { position: absolute; left: 38mm; right: 0; top: 0; bottom: 0; }
+.chart-grid span { position: absolute; top: 0; bottom: 5mm; border-left: .2mm solid var(--line); }
+.chart-grid span i { position: absolute; bottom: -4.6mm; left: 0; transform: translateX(-50%); font-style: normal; font-size: 7pt; color: var(--muted); white-space: nowrap; }
+.chart-th { position: absolute; top: -1mm; bottom: 5mm; border-left: .35mm dashed #8a9099; }
+.chart-th b { position: absolute; top: -4.2mm; left: 1.2mm; font-size: 7pt; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.chart-row { position: relative; display: flex; align-items: center; height: 10.5mm; margin-left: -38mm; }
+.chart-label { width: 38mm; padding-right: 3mm; font-size: 8.5pt; color: var(--ink2); line-height: 1.2; }
+.chart-label strong { display: block; font-size: 8.8pt; }
+.chart-bars { position: relative; flex: 1; height: 8.6mm; }
+.bar { position: absolute; left: 0; height: 3.1mm; border-radius: 0 1.1mm 1.1mm 0; }
+.bar.o { top: .6mm; background: var(--orig); }
+.bar.n { top: 4.6mm; background: var(--acc-d); }
+.val { position: absolute; top: .1mm; margin-left: 1.6mm; font-size: 7.4pt; color: var(--ink2); white-space: nowrap; line-height: 3.9mm; }
+.val.n { top: 4.1mm !important; font-weight: 700; color: var(--ink); }
+/* tables */
+table { width: 100%; border-collapse: collapse; }
+table.data { font-size: 8.2pt; margin-bottom: 2mm; }
+table.data thead th { background: var(--ink); color: #fff; font-weight: 600; text-align: left; padding: 2.2mm 2mm; font-size: 7.8pt; }
+table.data tbody th { text-align: left; font-weight: 600; color: var(--ink); padding: 2.1mm 2mm; white-space: nowrap; }
+table.data td { padding: 2.1mm 2mm; color: var(--muted); white-space: nowrap; }
+table.data td b { color: var(--ink); }
+table.data tbody tr:nth-child(odd) { background: var(--gray); }
+.tablenote { font-size: 7.6pt; color: var(--muted); margin-bottom: 7mm; }
+table.cmp { font-size: 8.6pt; }
+table.cmp thead th { text-align: left; font-family: "Figtree"; font-weight: 600; font-size: 7.8pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 2.5mm 2mm; border-bottom: .5mm solid var(--ink); }
+table.cmp thead th:last-child { color: var(--acc-d); }
+table.cmp tbody th { text-align: left; width: 31%; font-weight: 600; color: var(--ink); padding: 2.3mm 2.5mm; vertical-align: top; }
+table.cmp td { padding: 2.3mm 2.5mm; vertical-align: top; border-bottom: .25mm solid var(--line); }
+table.cmp tbody th { border-bottom: .25mm solid var(--line); }
+table.cmp td.o { color: var(--muted); width: 31%; }
+table.cmp td.n { color: var(--ink); font-weight: 600; position: relative; padding-left: 7mm; }
+table.cmp td.n::before { content: ""; position: absolute; left: 2.5mm; top: 3.4mm; width: 2.6mm; height: 1.4mm; border-left: .55mm solid var(--acc-d); border-bottom: .55mm solid var(--acc-d); transform: rotate(-45deg); }
+/* cards */
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.card { border: .3mm solid var(--line); border-top: 1mm solid var(--acc); padding: 4mm; }
+.card h3 { font-size: 10pt; margin-bottom: 1.5mm; }
+.card p { font-size: 8.3pt; line-height: 1.45; }
+/* steps */
+ol.steps { list-style: none; counter-reset: s; }
+ol.steps li { counter-increment: s; position: relative; padding: 0 0 3.2mm 11mm; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -.4mm; width: 7mm; height: 7mm; border-radius: 50%; background: var(--acc); color: #fff; font-family: "Space Grotesk"; font-weight: 600; font-size: 9pt; display: flex; align-items: center; justify-content: center; }
+.sign { position: absolute; left: 0; right: 0; bottom: 4mm; display: flex; align-items: center; gap: 6mm; background: var(--gray); padding: 5mm 6mm; border-left: 1.2mm solid var(--acc); }
+.sign img { height: 12mm; }
+.sign strong { display: block; font-family: "Space Grotesk"; font-size: 10.5pt; }
+.sign span { display: block; font-size: 8.4pt; color: var(--ink2); }
+.shot-mob img { height: 100%; object-fit: cover; object-position: top; }
+.chart-row { height: 9.6mm; }
+.cover-shots { background: transparent; }
+
+/* ---- Edición "Situación, mejoras y novedades": tres estados ---- */
+:root { --s1:#9AA0A8; --s2:#0A0A0A; --s3:#E4572E; --s3-soft:#FDEEE8; }
+.eyebrow.mt { margin-top: 7mm; }
+.mt { margin-top: 6mm; }
+.mt2 { margin-top: 3mm; }
+/* portada */
+.cover-title { top: 46mm; }
+.cover h1 { font-size: 31pt; }
+.cover-states { position: absolute; top: 112mm; left: 18mm; right: 18mm; display: flex; align-items: stretch; gap: 3mm; }
+.cover-states .st { flex: 1; border-top: 1.2mm solid; padding: 2.5mm 3mm 0; }
+.cover-states .st i, .sh i, table.cmp3 thead i { display: inline-flex; align-items: center; justify-content: center; width: 5mm; height: 5mm; border-radius: 50%; color: #fff; font-style: normal; font-family: "Space Grotesk"; font-weight: 600; font-size: 7.5pt; margin-right: 1.8mm; vertical-align: middle; }
+.cover-states .st b { font-family: "Space Grotesk"; font-size: 10.5pt; }
+.cover-states .st span { display: block; font-size: 8pt; color: var(--muted); margin-top: .8mm; }
+.cover-states .arrow { align-self: center; font-size: 13pt; color: var(--muted); }
+.st.s1 { border-color: var(--s1); } .st.s1 i { background: var(--s1); }
+.st.s2 { border-color: var(--s2); } .st.s2 i { background: var(--s2); }
+.st.s3 { border-color: var(--s3); } .st.s3 i { background: var(--s3); }
+.cover-shots.nov { top: 134mm; height: 96mm; }
+.cover-shots.nov .shot-desk { width: 148mm; }
+.cover-shots.nov .shot-mob { top: 14mm; height: 80mm; }
+/* resumen */
+.states3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-bottom: 7mm; }
+.sc { border-top: 1.2mm solid; background: var(--gray); padding: 4mm 4mm 2mm; }
+.sc.s1 { border-color: var(--s1); } .sc.s2 { border-color: var(--s2); } .sc.s3 { border-color: var(--s3); background: var(--s3-soft); }
+.sh { font-family: "Space Grotesk"; font-weight: 600; font-size: 11pt; color: var(--ink); margin-bottom: 2.5mm; }
+.sc.s1 .sh i { background: var(--s1); } .sc.s2 .sh i { background: var(--s2); } .sc.s3 .sh i { background: var(--s3); }
+.sc ul { list-style: none; }
+.sc li { font-size: 8.4pt; line-height: 1.42; padding-left: 3.5mm; position: relative; margin-bottom: 1.8mm; }
+.sc li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: currentColor; opacity: .5; }
+.sc.s3 li::before { background: var(--s3); opacity: 1; }
+.kpi.k3 { border-top-color: var(--s3); }
+/* tabla de tres estados */
+table.cmp3 { font-size: 8.2pt; table-layout: fixed; }
+table.cmp3 thead th { text-align: left; vertical-align: bottom; padding: 0 2.2mm 2.2mm; border-bottom: .5mm solid var(--ink); font-family: "Space Grotesk"; font-size: 9.5pt; font-weight: 600; color: var(--ink); }
+table.cmp3 thead th:first-child { width: 22%; }
+table.cmp3 thead th small { display: block; font-family: "Figtree"; font-weight: 400; font-size: 7.3pt; color: var(--muted); margin-top: .6mm; padding-left: 6.8mm; }
+table.cmp3 thead th.s1 i { background: var(--s1); } table.cmp3 thead th.s2 i { background: var(--s2); } table.cmp3 thead th.s3 i { background: var(--s3); }
+table.cmp3 thead th.s3 { color: var(--s3); }
+table.cmp3 tbody th { text-align: left; font-weight: 600; color: var(--ink); padding: 2.4mm 2.2mm; vertical-align: top; border-bottom: .25mm solid var(--line); }
+table.cmp3 td { padding: 2.4mm 2.2mm; vertical-align: top; border-bottom: .25mm solid var(--line); line-height: 1.4; }
+table.cmp3 td.s1 { color: var(--muted); }
+table.cmp3 td.s2 { color: var(--ink); font-weight: 600; }
+table.cmp3 td.s3 { background: var(--s3-soft); color: var(--ink); font-weight: 600; border-left: .7mm solid var(--s3); }
+/* tabla de páginas nuevas */
+table.data.nov thead th { background: var(--s3); }
+/* capturas */
+.shots2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 5mm; }
+.nshot { margin: 0; }
+.nshot .bar3 { border-radius: 1.6mm 1.6mm 0 0; border: .3mm solid var(--line); border-bottom: 0; }
+.nshot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: .3mm solid var(--line); border-top: 0; border-radius: 0 0 1.6mm 1.6mm; }
+.nshot figcaption { font-size: 8.2pt; line-height: 1.42; margin-top: 2.2mm; color: var(--ink2); }
+.callout { margin-top: 7mm; background: var(--s3-soft); border-left: 1.2mm solid var(--s3); padding: 4mm 5mm; font-size: 8.8pt; line-height: 1.5; }
+.callout .msg { display: block; margin-top: 2mm; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 7.8pt; color: var(--ink); background: #fff; border-radius: 1mm; padding: 2.5mm 3mm; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+.cols3 h3 { font-size: 10pt; border-top: 1mm solid var(--s3); padding-top: 2mm; }
+.cols3 p { font-size: 8.4pt; line-height: 1.45; }
+</style></head><body>
+<section class="page cover">
+<div class="cover-top"><img class="cover-logo" src="assets/rgd-logo.png" alt="Retuerto Graphic Design"><div class="cover-meta">Informe técnico y de producto<br><b>Diciembre 2026</b></div></div>
+<div class="cover-title">
+  <p class="eyebrow">Situación actual · Mejoras · Novedades</p>
+  <h1>De la web actual<br><span>a la nueva Roka Creativa</span></h1>
+  <p class="lead">Tres estados en un mismo informe: cómo está hoy rokacreativa.com, qué se ha mejorado sobre lo que ya existía y qué secciones, herramientas y servicios nuevos se han incorporado.</p>
+</div>
+<div class="cover-states"><div class="st s1"><i>1</i><b>Situación actual</b><span>rokacreativa.com</span></div><div class="arrow">→</div><div class="st s2"><i>2</i><b>Mejoras</b><span>rendimiento, SEO, accesibilidad</span></div><div class="arrow">→</div><div class="st s3"><i>3</i><b>Novedades</b><span>imprenta, soportes, vinilo y más</span></div></div>
+<div class="cover-shots nov">
+  <figure class="shot-desk"><div class="bar3"><i></i><i></i><i></i><span>roka.retuertographicdesign.com/imprenta</span></div><img src="assets/nov-imprenta.jpg" alt="Nueva sección de imprenta"></figure>
+  <figure class="shot-mob"><img src="assets/nov-m-soportes.jpg" alt="Soportes publicitarios en móvil"></figure>
+</div>
+<div class="cover-bottom">
+  <div><small>Preparado para</small><img class="client-logo" src="assets/roka-logo-dark.png" alt="Roka Creativa"></div>
+  <div><small>Preparado por</small><strong>Retuerto Graphic Design</strong><span>Ricardo Retuerto Barrera | Spain-Germany<br>0034 922 971 723 · 0049 30 31878629<br>retuertographicdesign.com</span></div>
+</div>
+<div class="cover-band"></div>
+</section>
+<section class="page"><header class="ph"><img src="assets/rgd-logo.png" alt="Retuerto Graphic Design"><span>Situación, mejoras y novedades · Web Roka Creativa</span></header><div class="pc">
+<p class="eyebrow">01 · Resumen ejecutivo</p>
+<h2>Tres estados de una misma web</h2>
+<p class="intro">La web actual de Roka Creativa es moderna y cuida el diseño, pero funciona como un escaparate: enseña trabajos y pide contacto. La nueva versión <b>mantiene su imagen y contenido</b>, la hace más rápida y sólida, y la convierte en una <b>herramienta de venta</b>, con precios orientativos, pedidos guiados y un estudio online de vinilo.</p>
+<div class="states3">
+  <div class="sc s1"><p class="sh"><i>1</i>Situación actual</p><ul>
+    <li>7 páginas: inicio, servicios, trabajos, casos y legales.</li>
+    <li>Rápida en escritorio; en móvil el contenido tarda 2,0–2,7 s.</li>
+    <li>Las fotos del portfolio hacen saltar la página al cargar.</li>
+    <li>Servicios explicados en ventanas emergentes, sin página propia.</li>
+    <li>Ningún precio: todo pasa por «pide presupuesto».</li></ul></div>
+  <div class="sc s2"><p class="sh"><i>2</i>Mejoras</p><ul>
+    <li>Contenido principal en móvil en 0,6–1,3 s.</li>
+    <li>Peso medio por página −24 %; sin saltos al cargar.</li>
+    <li>SEO técnico completo: canonical, datos estructurados, llms.txt.</li>
+    <li>0 incidencias de accesibilidad (axe-core).</li>
+    <li>Visor con teclado, menos JavaScript, Google Ads diferido.</li></ul></div>
+  <div class="sc s3"><p class="sh"><i>3</i>Novedades</p><ul>
+    <li>5 secciones nuevas y 33 páginas más (de 7 a 40).</li>
+    <li>Calculadoras de precio para 7 productos de imprenta y 17 soportes.</li>
+    <li>Pedido directo por WhatsApp o email con el resumen ya escrito.</li>
+    <li>Estudio online «Vinilo por metros» para montar la plancha.</li>
+    <li>Portfolio con filtros por categoría y «Mostrar más».</li></ul></div>
+</div>
+<div class="kpis">
+  <div class="kpi"><b>2,4×</b><span>más rápida en móvil en mostrar el contenido principal</span></div>
+  <div class="kpi"><b>−24 %</b><span>de peso medio en las páginas que ya existían</span></div>
+  <div class="kpi k3"><b>7 → 40</b><span>páginas, con 24 calculadoras de precio</span></div>
+  <div class="kpi k3"><b>0</b><span>incidencias de accesibilidad, también en las páginas nuevas</span></div>
+</div>
+<p class="note">Mediciones de laboratorio con Chromium el 2 y el 3 de diciembre de 2026: escritorio 1440×900 y móvil 390×844 con red 4G (150 ms, 10 Mbit/s) y CPU ×4 más lenta; mediana de tres pases. La web nueva se midió publicada en roka.retuertographicdesign.com (GitHub Pages) y la actual en rokacreativa.com (Vercel).</p>
+</div><footer class="pf"><span>Retuerto Graphic Design · Ricardo Retuerto Barrera | Spain-Germany | 0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span><b>02</b></footer></section>
+<section class="page"><header class="ph"><img src="assets/rgd-logo.png" alt="Retuerto Graphic Design"><span>Situación, mejoras y novedades · Web Roka Creativa</span></header><div class="pc">
+<p class="eyebrow">02 · Comparativa en tres estados</p>
+<h2>Técnica: velocidad, buscadores y accesibilidad</h2>
+<table class="cmp3"><thead><tr><th></th><th class="s1"><i>1</i>Situación actual<small>rokacreativa.com hoy</small></th><th class="s2"><i>2</i>Mejoras<small>Lo mismo, hecho mejor</small></th><th class="s3"><i>3</i>Novedades<small>Lo que no existía</small></th></tr></thead><tbody>
+<tr><th>Velocidad en móvil (LCP)</th><td class="s1">2,0–2,7 s; la home suspende el umbral de Google (2,5 s)</td><td class="s2">0,6–1,3 s en todas las páginas</td><td class="s3">Las páginas nuevas, igual de rápidas: como mucho 0,8 s</td></tr>
+<tr><th>Peso por página</th><td class="s1">0,74–1,65 MB</td><td class="s2">−24 % de media</td><td class="s3">Imágenes nuevas en WebP a su tamaño exacto</td></tr>
+<tr><th>Estabilidad al cargar</th><td class="s1">/trabajos crece hasta 6.238 px mientras cargan las fotos</td><td class="s2">0 px: cada foto reserva su hueco</td><td class="s3">Rejillas nuevas con proporción fija, sin saltos</td></tr>
+<tr><th>Contenido sin JavaScript</th><td class="s1">Logo y titulares invisibles hasta que carga React</td><td class="s2">Visibles al instante (animación CSS)</td><td class="s3">Calculadoras con precios ya visibles en el HTML</td></tr>
+<tr><th>Imágenes</th><td class="s1">JPEG/PNG originales</td><td class="s2">AVIF/WebP con tamaños para móvil</td><td class="s3">31 fotos de producto nuevas, genéricas y sin marcas</td></tr>
+<tr><th>SEO técnico</th><td class="s1">Sin canonical; mismo título en redes en todas las páginas</td><td class="s2">Canonical, Open Graph y &lt;h1&gt; por página</td><td class="s3">Fichas de producto y servicio con datos estructurados</td></tr>
+<tr><th>Datos estructurados</th><td class="s1">LocalBusiness y WebSite</td><td class="s2">Horario, zona, redes, migas de pan, 9 servicios</td><td class="s3">Product/Offer, Service y preguntas frecuentes (FAQPage)</td></tr>
+<tr><th>sitemap.xml y llms.txt</th><td class="s1">Sitemap de 4 URL sin fecha; sin llms.txt</td><td class="s2">Sitemap con fechas; llms.txt para IA</td><td class="s3">Sitemap de 37 URL; llms.txt con las 5 secciones nuevas</td></tr>
+<tr><th>Accesibilidad (axe-core)</th><td class="s1">1 incidencia en cada página</td><td class="s2">0 incidencias</td><td class="s3">0 incidencias en las 10 páginas nuevas auditadas</td></tr>
+<tr><th>Teclado</th><td class="s1">Visor de trabajos sin flechas</td><td class="s2">Visor con ← →</td><td class="s3">Filtros y opciones con estado accesible (aria-pressed)</td></tr>
+</tbody></table>
+</div><footer class="pf"><span>Retuerto Graphic Design · Ricardo Retuerto Barrera | Spain-Germany | 0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span><b>03</b></footer></section>
+<section class="page"><header class="ph"><img src="assets/rgd-logo.png" alt="Retuerto Graphic Design"><span>Situación, mejoras y novedades · Web Roka Creativa</span></header><div class="pc">
+<p class="eyebrow">02 · Comparativa en tres estados</p>
+<h2>Negocio: servicios, precios y pedidos</h2>
+<table class="cmp3"><thead><tr><th></th><th class="s1"><i>1</i>Situación actual<small>rokacreativa.com hoy</small></th><th class="s2"><i>2</i>Mejoras<small>Lo mismo, hecho mejor</small></th><th class="s3"><i>3</i>Novedades<small>Lo que no existía</small></th></tr></thead><tbody>
+<tr><th>Servicios</th><td class="s1">9 servicios en ventanas emergentes de una sola página</td><td class="s2">Mismo contenido; enlace a cada página propia</td><td class="s3">Páginas completas de Rotulación y publicidad y Diseño gráfico</td></tr>
+<tr><th>Imprenta</th><td class="s1">Mencionada como servicio</td><td class="s2">Ficha con enlace directo</td><td class="s3">Catálogo de 7 productos con calculadora: flyers, dípticos, trípticos, tarjetas, pulseras y abanicos</td></tr>
+<tr><th>Soportes publicitarios</th><td class="s1">Mencionados como servicio</td><td class="s2">—</td><td class="s3">8 colecciones y 17 modelos: banderas, roll-ups, photocalls, carpas, cartón pluma, imantados, lonas y pósters</td></tr>
+<tr><th>Precios</th><td class="s1">Ninguno</td><td class="s2">—</td><td class="s3">Total y precio unitario en vivo, sin IGIC, con tabla por cantidades</td></tr>
+<tr><th>Pedido</th><td class="s1">Formulario genérico de contacto</td><td class="s2">Formulario con antispam</td><td class="s3">Botones «Pedir por WhatsApp» y «Pedir por email» con el pedido ya redactado</td></tr>
+<tr><th>Vinilo impreso</th><td class="s1">—</td><td class="s2">—</td><td class="s3">Estudio online: subir diseños, medidas en cm, rollos de 60/100/130 cm, distribución automática y exportación a 150 ppp</td></tr>
+<tr><th>Portfolio</th><td class="s1">88 trabajos en una página larga por categorías</td><td class="s2">Sin saltos y con visor por teclado</td><td class="s3">Filtros por categoría con contador, 12 trabajos y «Mostrar más»</td></tr>
+<tr><th>Navegación</th><td class="s1">Inicio, Servicios, Trabajos, Casos, Contacto</td><td class="s2">Menús con nombre accesible</td><td class="s3">Menú desplegable «Servicios» con las 5 secciones nuevas; pie de página actualizado</td></tr>
+<tr><th>Publicación</th><td class="s1">Vercel, rokacreativa.com</td><td class="s2">Versión de servidor con cabeceras de seguridad</td><td class="s3">Vista previa pública en roka.retuertographicdesign.com con HTTPS y despliegue automático</td></tr>
+</tbody></table>
+<p class="tablenote mt2">«—» indica que en ese estado no hay cambio respecto al anterior.</p>
+</div><footer class="pf"><span>Retuerto Graphic Design · Ricardo Retuerto Barrera | Spain-Germany | 0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span><b>04</b></footer></section>
+<section class="page"><header class="ph"><img src="assets/rgd-logo.png" alt="Retuerto Graphic Design"><span>Situación, mejoras y novedades · Web Roka Creativa</span></header><div class="pc">
+<p class="eyebrow">03 · Rendimiento de las páginas existentes</p>
+<h2>Velocidad de carga: actual frente a nueva</h2>
+<p class="intro">El <b>LCP</b> mide cuánto tarda en verse el contenido principal; Google considera buena una experiencia con un LCP de 2,5 s o menos. Las dos webs se midieron publicadas, cada una en su alojamiento.</p>
+<div class="legend"><span><i class="sw o"></i>Situación actual (rokacreativa.com)</span><span><i class="sw n"></i>Web nueva publicada</span></div>
+<h4 class="chart-title">Contenido principal visible (LCP), en segundos · menos es mejor</h4><div class="chart"><div class="chart-plot"><div class="chart-grid"><span style="left:0.00%"><i>0 s</i></span><span style="left:16.67%"><i>0,5 s</i></span><span style="left:33.33%"><i>1 s</i></span><span style="left:50.00%"><i>1,5 s</i></span><span style="left:66.67%"><i>2 s</i></span><span style="left:83.33%"><i>2,5 s</i></span><span style="left:100.00%"><i>3 s</i></span></div><div class="chart-th" style="left:calc(38mm + (100% - 38mm) * 0.8333)"><b>Umbral Google 2,5 s</b></div>
+<div class="chart-row"><div class="chart-label"><strong>Inicio</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:56.00%"></div><span class="val" style="left:56.00%">1,7 s</span><div class="bar n" style="width:16.93%"></div><span class="val n" style="left:16.93%">0,5 s</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Inicio</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:89.20%"></div><span class="val" style="left:89.20%">2,7 s</span><div class="bar n" style="width:43.33%"></div><span class="val n" style="left:43.33%">1,3 s</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Servicios</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:19.73%"></div><span class="val" style="left:19.73%">0,6 s</span><div class="bar n" style="width:7.73%"></div><span class="val n" style="left:7.73%">0,2 s</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Servicios</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:65.87%"></div><span class="val" style="left:65.87%">2,0 s</span><div class="bar n" style="width:18.40%"></div><span class="val n" style="left:18.40%">0,6 s</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Trabajos</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:48.93%"></div><span class="val" style="left:48.93%">1,5 s</span><div class="bar n" style="width:7.73%"></div><span class="val n" style="left:7.73%">0,2 s</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Trabajos</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:72.40%"></div><span class="val" style="left:72.40%">2,2 s</span><div class="bar n" style="width:34.00%"></div><span class="val n" style="left:34.00%">1,0 s</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Casos de éxito</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:41.07%"></div><span class="val" style="left:41.07%">1,2 s</span><div class="bar n" style="width:10.13%"></div><span class="val n" style="left:10.13%">0,3 s</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Casos de éxito</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:71.87%"></div><span class="val" style="left:71.87%">2,2 s</span><div class="bar n" style="width:30.67%"></div><span class="val n" style="left:30.67%">0,9 s</span></div></div>
+</div></div>
+<h4 class="chart-title">Peso total transferido por página, en MB · menos es mejor</h4><div class="chart"><div class="chart-plot"><div class="chart-grid"><span style="left:0.00%"><i>0 MB</i></span><span style="left:25.00%"><i>0,5 MB</i></span><span style="left:50.00%"><i>1 MB</i></span><span style="left:75.00%"><i>1,5 MB</i></span><span style="left:100.00%"><i>2 MB</i></span></div>
+<div class="chart-row"><div class="chart-label"><strong>Inicio</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:68.20%"></div><span class="val" style="left:68.20%">1,36 MB</span><div class="bar n" style="width:51.40%"></div><span class="val n" style="left:51.40%">1,03 MB</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Inicio</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:43.83%"></div><span class="val" style="left:43.83%">0,88 MB</span><div class="bar n" style="width:24.88%"></div><span class="val n" style="left:24.88%">0,50 MB</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Servicios</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:45.00%"></div><span class="val" style="left:45.00%">0,90 MB</span><div class="bar n" style="width:43.42%"></div><span class="val n" style="left:43.42%">0,87 MB</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Servicios</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:37.99%"></div><span class="val" style="left:37.99%">0,76 MB</span><div class="bar n" style="width:33.48%"></div><span class="val n" style="left:33.48%">0,67 MB</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Trabajos</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:80.08%"></div><span class="val" style="left:80.08%">1,60 MB</span><div class="bar n" style="width:39.27%"></div><span class="val n" style="left:39.27%">0,79 MB</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Trabajos</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:46.44%"></div><span class="val" style="left:46.44%">0,93 MB</span><div class="bar n" style="width:42.29%"></div><span class="val n" style="left:42.29%">0,85 MB</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Casos de éxito</strong> escritorio</div><div class="chart-bars"><div class="bar o" style="width:84.43%"></div><span class="val" style="left:84.43%">1,69 MB</span><div class="bar n" style="width:61.44%"></div><span class="val n" style="left:61.44%">1,23 MB</span></div></div>
+<div class="chart-row"><div class="chart-label"><strong>Casos de éxito</strong> móvil</div><div class="chart-bars"><div class="bar o" style="width:63.80%"></div><span class="val" style="left:63.80%">1,28 MB</span><div class="bar n" style="width:50.02%"></div><span class="val n" style="left:50.02%">1,00 MB</span></div></div>
+</div></div>
+</div><footer class="pf"><span>Retuerto Graphic Design · Ricardo Retuerto Barrera | Spain-Germany | 0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span><b>05</b></footer></section>
+<section class="page"><header class="ph"><img src="assets/rgd-logo.png" alt="Retuerto Graphic Design"><span>Situación, mejoras y novedades · Web Roka Creativa</span></header><div class="pc">
+<p class="eyebrow">03 · Rendimiento</p>
+<h2>Datos completos y páginas nuevas</h2>
+<table class="data">
+<thead><tr><th>Página existente</th><th>Peso</th><th>Peticiones</th><th>LCP</th><th>Estabilidad (CLS)</th><th>Ahorro</th></tr></thead>
+<tbody>
+<tr><th>Inicio · escritorio</th><td>1,36 → <b>1,03 MB</b></td><td>66 → <b>67</b></td><td>1,7 → <b>0,5 s</b></td><td>0,00 → <b>0,00</b></td><td><b>−25 %</b></td></tr>
+<tr><th>Inicio · móvil</th><td>0,88 → <b>0,50 MB</b></td><td>40 → <b>24</b></td><td>2,7 → <b>1,3 s</b></td><td>0,00 → <b>0,00</b></td><td><b>−43 %</b></td></tr>
+<tr><th>Servicios · escritorio</th><td>0,90 → <b>0,87 MB</b></td><td>61 → <b>72</b></td><td>0,6 → <b>0,2 s</b></td><td>0,00 → <b>0,00</b></td><td><b>−4 %</b></td></tr>
+<tr><th>Servicios · móvil</th><td>0,76 → <b>0,67 MB</b></td><td>42 → <b>39</b></td><td>2,0 → <b>0,6 s</b></td><td>0,00 → <b>0,00</b></td><td><b>−12 %</b></td></tr>
+<tr><th>Trabajos · escritorio</th><td>1,60 → <b>0,79 MB</b></td><td>71 → <b>66</b></td><td>1,5 → <b>0,2 s</b></td><td>0,00 → <b>0,00</b></td><td><b>−51 %</b></td></tr>
+<tr><th>Trabajos · móvil</th><td>0,93 → <b>0,85 MB</b></td><td>37 → <b>37</b></td><td>2,2 → <b>1,0 s</b></td><td>0,00 → <b>0,00</b></td><td><b>−9 %</b></td></tr>
+<tr><th>Casos de éxito · escritorio</th><td>1,69 → <b>1,23 MB</b></td><td>71 → <b>71</b></td><td>1,2 → <b>0,3 s</b></td><td>0,00 → <b>0,00</b></td><td><b>−27 %</b></td></tr>
+<tr><th>Casos de éxito · móvil</th><td>1,28 → <b>1,00 MB</b></td><td>36 → <b>29</b></td><td>2,2 → <b>0,9 s</b></td><td>0,00 → <b>0,00</b></td><td><b>−22 %</b></td></tr>
+</tbody></table>
+<p class="tablenote">Situación actual → web nueva publicada. Mediana de tres pases. Umbrales de Google: LCP ≤ 2,5 s y CLS ≤ 0,1.</p>
+<table class="data nov">
+<thead><tr><th>Página nueva</th><th>LCP escritorio</th><th>LCP móvil</th><th>Peso escritorio</th><th>Peso móvil</th><th>CLS</th><th>Incid. axe</th></tr></thead>
+<tbody>
+<tr><th>Rotulación y publicidad</th><td>0,2 s</td><td><b>0,7 s</b></td><td>0,78 MB</td><td>0,57 MB</td><td>0,00</td><td>0</td></tr>
+<tr><th>Imprenta</th><td>0,2 s</td><td><b>0,8 s</b></td><td>0,77 MB</td><td>0,93 MB</td><td>0,00</td><td>0</td></tr>
+<tr><th>Imprenta · Flyers</th><td>0,2 s</td><td><b>0,8 s</b></td><td>0,65 MB</td><td>0,59 MB</td><td>0,00</td><td>0</td></tr>
+<tr><th>Soportes publicitarios</th><td>0,2 s</td><td><b>0,8 s</b></td><td>0,92 MB</td><td>0,71 MB</td><td>0,00</td><td>0</td></tr>
+<tr><th>Soportes · Bandera vela</th><td>0,2 s</td><td><b>0,6 s</b></td><td>0,65 MB</td><td>0,55 MB</td><td>0,00</td><td>0</td></tr>
+<tr><th>Vinilo por metros</th><td>0,2 s</td><td><b>0,6 s</b></td><td>0,67 MB</td><td>0,50 MB</td><td>0,00</td><td>0</td></tr>
+</tbody></table>
+<p class="tablenote">Las páginas nuevas cumplen los umbrales de Google con margen, incluidas las calculadoras.</p>
+<div class="cards">
+  <div class="card"><h3>Visible sin esperar</h3><p>Cabeceras y hero con animación CSS; el contenido no depende de que cargue React.</p></div>
+  <div class="card"><h3>Imágenes a medida</h3><p>Cada foto se sirve al ancho que pide la pantalla, con su hueco reservado para que nada salte.</p></div>
+  <div class="card"><h3>Menos JavaScript</h3><p>Fuera la librería de animación; Google Ads se descarga cuando la página ya ha cargado.</p></div>
+</div>
+</div><footer class="pf"><span>Retuerto Graphic Design · Ricardo Retuerto Barrera | Spain-Germany | 0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span><b>06</b></footer></section>
+<section class="page"><header class="ph"><img src="assets/rgd-logo.png" alt="Retuerto Graphic Design"><span>Situación, mejoras y novedades · Web Roka Creativa</span></header><div class="pc">
+<p class="eyebrow">04 · Novedades</p>
+<h2>Nuevas secciones de servicio y venta</h2>
+<div class="shots2">
+  <figure class="nshot "><div class="bar3"><i></i><i></i><i></i><span>/rotulacion</span></div><img src="assets/nov-rotulacion.jpg" alt="<b>Rotulación y publicidad.</b> Vehículos, escaparates, fachadas, lonas y señalética, con proceso, preguntas frecuentes y trabajos reales."><figcaption><b>Rotulación y publicidad.</b> Vehículos, escaparates, fachadas, lonas y señalética, con proceso, preguntas frecuentes y trabajos reales.</figcaption></figure>
+  <figure class="nshot "><div class="bar3"><i></i><i></i><i></i><span>/imprenta/flyers</span></div><img src="assets/nov-flyers.jpg" alt="<b>Imprenta con calculadora.</b> Formato, caras, cantidad y diseño; total en vivo sin IGIC y pedido por WhatsApp o email."><figcaption><b>Imprenta con calculadora.</b> Formato, caras, cantidad y diseño; total en vivo sin IGIC y pedido por WhatsApp o email.</figcaption></figure>
+  <figure class="nshot "><div class="bar3"><i></i><i></i><i></i><span>/soportes-publicitarios</span></div><img src="assets/nov-soportes.jpg" alt="<b>Soportes publicitarios.</b> 8 colecciones con precio «desde», fotos de producto nuevas y acceso a cada modelo."><figcaption><b>Soportes publicitarios.</b> 8 colecciones con precio «desde», fotos de producto nuevas y acceso a cada modelo.</figcaption></figure>
+  <figure class="nshot "><div class="bar3"><i></i><i></i><i></i><span>/soportes-publicitarios/vela</span></div><img src="assets/nov-vela.jpg" alt="<b>Configurador de soportes.</b> Tamaño, conjunto o solo tela, base, cantidad y comparativa de medidas."><figcaption><b>Configurador de soportes.</b> Tamaño, conjunto o solo tela, base, cantidad y comparativa de medidas.</figcaption></figure>
+</div>
+<div class="callout"><b>Cómo llega un pedido.</b> Al pulsar «Pedir por WhatsApp», el cliente envía un mensaje ya redactado: <span class="msg">Hola Roka Creativa, me interesan Flyers. Cantidad: 500 unidades. Opciones: A6 · 10,5 × 14,8 cm · 1 cara. Total: 50,00 € (sin IGIC). Diseño: tengo mi diseño listo para imprimir. Recogida en vuestro taller de Adeje o entrega a convenir.</span></div>
+</div><footer class="pf"><span>Retuerto Graphic Design · Ricardo Retuerto Barrera | Spain-Germany | 0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span><b>07</b></footer></section>
+<section class="page"><header class="ph"><img src="assets/rgd-logo.png" alt="Retuerto Graphic Design"><span>Situación, mejoras y novedades · Web Roka Creativa</span></header><div class="pc">
+<p class="eyebrow">04 · Novedades</p>
+<h2>Herramientas y navegación</h2>
+<div class="shots2">
+  <figure class="nshot "><div class="bar3"><i></i><i></i><i></i><span>/vinilo-por-metros</span></div><img src="assets/nov-vinilo.jpg" alt="<b>Vinilo por metros.</b> Página de presentación con anchos de rollo, pasos, materiales, preguntas frecuentes y pedido guiado."><figcaption><b>Vinilo por metros.</b> Página de presentación con anchos de rollo, pasos, materiales, preguntas frecuentes y pedido guiado.</figcaption></figure>
+  <figure class="nshot "><div class="bar3"><i></i><i></i><i></i><span>/estudio-vinilo</span></div><img src="assets/nov-estudio.jpg" alt="<b>Estudio de vinilo online.</b> Sube diseños, da medidas en cm, elige rollo de 60, 100 o 130 cm, distribuye y exporta a 150 ppp."><figcaption><b>Estudio de vinilo online.</b> Sube diseños, da medidas en cm, elige rollo de 60, 100 o 130 cm, distribuye y exporta a 150 ppp.</figcaption></figure>
+  <figure class="nshot "><div class="bar3"><i></i><i></i><i></i><span>/trabajos</span></div><img src="assets/nov-trabajos.jpg" alt="<b>Portfolio con filtros.</b> «Todos» y 12 categorías con contador; muestra 12 trabajos y carga más con un botón."><figcaption><b>Portfolio con filtros.</b> «Todos» y 12 categorías con contador; muestra 12 trabajos y carga más con un botón.</figcaption></figure>
+  <figure class="nshot "><div class="bar3"><i></i><i></i><i></i><span>/</span></div><img src="assets/nov-nav.jpg" alt="<b>Menú Servicios.</b> Desplegable con las cinco secciones nuevas en escritorio y en el menú móvil."><figcaption><b>Menú Servicios.</b> Desplegable con las cinco secciones nuevas en escritorio y en el menú móvil.</figcaption></figure>
+</div>
+<div class="cols3 mt">
+  <div><h3>Imágenes sin marcas</h3><p>31 fotos de producto creadas para la web: gráficos abstractos sobre fondo oscuro, sin textos ni logotipos de terceros.</p></div>
+  <div><h3>Sin carrito</h3><p>Los pedidos se confirman por WhatsApp o email: no hay pagos online ni gastos de envío que mantener.</p></div>
+  <div><h3>Mismo estilo</h3><p>Todo se ha integrado en el diseño oscuro de Roka Creativa, con su tipografía y componentes.</p></div>
+</div>
+</div><footer class="pf"><span>Retuerto Graphic Design · Ricardo Retuerto Barrera | Spain-Germany | 0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span><b>08</b></footer></section>
+<section class="page"><header class="ph"><img src="assets/rgd-logo.png" alt="Retuerto Graphic Design"><span>Situación, mejoras y novedades · Web Roka Creativa</span></header><div class="pc">
+<p class="eyebrow">05 · Seguridad y próximos pasos</p>
+<h2>Antes de publicar en rokacreativa.com</h2>
+<p class="intro">La versión de servidor incluye cabeceras de seguridad (HSTS con subdominios, anti-clickjacking, nosniff, Referrer y Permissions-Policy). <b>GitHub Pages no permite cabeceras propias</b>: la vista previa actual sirve HTTPS, pero esas cabeceras solo se aplicarán al desplegar en Vercel u otro hosting con servidor.</p>
+<ol class="steps">
+  <li><b>Revisar precios.</b> Las tarifas de imprenta y soportes son orientativas y sin IGIC; hay que ajustarlas a las de Roka. Dípticos y photocalls de 3×4, 3×5 y 3×6 aparecen como «A presupuestar».</li>
+  <li><b>Confirmar textos.</b> Dirección del taller en las preguntas frecuentes («Calle Tagara, 16, Adeje») y la oferta de preparar archivos sin fondo en vinilo por metros.</li>
+  <li><b>Publicar en el dominio.</b> Desplegar la versión de servidor (Vercel) y apuntar rokacreativa.com; canonical, sitemap y datos estructurados ya usan ese dominio.</li>
+  <li><b>Formulario.</b> Configurar Resend (RESEND_API_KEY, CONTACT_TO y CONTACT_FROM). En la vista previa estática el formulario abre el correo del visitante.</li>
+  <li><b>Consentimiento y CSP.</b> Decidir el modo de consentimiento de Google y añadir una política de seguridad de contenidos compatible con Google Ads.</li>
+  <li><b>Datos reales.</b> Tras publicar, revisar Core Web Vitals de campo en Search Console y las conversiones de WhatsApp y email.</li>
+</ol>
+<div class="sign">
+  <img src="assets/rgd-logo.png" alt="Retuerto Graphic Design">
+  <div><strong>Ricardo Retuerto Barrera</strong><span>Retuerto Graphic Design | Spain-Germany</span><span>0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span></div>
+</div>
+</div><footer class="pf"><span>Retuerto Graphic Design · Ricardo Retuerto Barrera | Spain-Germany | 0034 922 971 723 · 0049 30 31878629 · retuertographicdesign.com</span><b>09</b></footer></section>
+</body></html>

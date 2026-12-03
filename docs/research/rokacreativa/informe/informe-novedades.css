@@ -1,0 +1,57 @@
+
+/* ---- Edición "Situación, mejoras y novedades": tres estados ---- */
+:root { --s1:#9AA0A8; --s2:#0A0A0A; --s3:#E4572E; --s3-soft:#FDEEE8; }
+.eyebrow.mt { margin-top: 7mm; }
+.mt { margin-top: 6mm; }
+.mt2 { margin-top: 3mm; }
+/* portada */
+.cover-title { top: 46mm; }
+.cover h1 { font-size: 31pt; }
+.cover-states { position: absolute; top: 112mm; left: 18mm; right: 18mm; display: flex; align-items: stretch; gap: 3mm; }
+.cover-states .st { flex: 1; border-top: 1.2mm solid; padding: 2.5mm 3mm 0; }
+.cover-states .st i, .sh i, table.cmp3 thead i { display: inline-flex; align-items: center; justify-content: center; width: 5mm; height: 5mm; border-radius: 50%; color: #fff; font-style: normal; font-family: "Space Grotesk"; font-weight: 600; font-size: 7.5pt; margin-right: 1.8mm; vertical-align: middle; }
+.cover-states .st b { font-family: "Space Grotesk"; font-size: 10.5pt; }
+.cover-states .st span { display: block; font-size: 8pt; color: var(--muted); margin-top: .8mm; }
+.cover-states .arrow { align-self: center; font-size: 13pt; color: var(--muted); }
+.st.s1 { border-color: var(--s1); } .st.s1 i { background: var(--s1); }
+.st.s2 { border-color: var(--s2); } .st.s2 i { background: var(--s2); }
+.st.s3 { border-color: var(--s3); } .st.s3 i { background: var(--s3); }
+.cover-shots.nov { top: 134mm; height: 96mm; }
+.cover-shots.nov .shot-desk { width: 148mm; }
+.cover-shots.nov .shot-mob { top: 14mm; height: 80mm; }
+/* resumen */
+.states3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-bottom: 7mm; }
+.sc { border-top: 1.2mm solid; background: var(--gray); padding: 4mm 4mm 2mm; }
+.sc.s1 { border-color: var(--s1); } .sc.s2 { border-color: var(--s2); } .sc.s3 { border-color: var(--s3); background: var(--s3-soft); }
+.sh { font-family: "Space Grotesk"; font-weight: 600; font-size: 11pt; color: var(--ink); margin-bottom: 2.5mm; }
+.sc.s1 .sh i { background: var(--s1); } .sc.s2 .sh i { background: var(--s2); } .sc.s3 .sh i { background: var(--s3); }
+.sc ul { list-style: none; }
+.sc li { font-size: 8.4pt; line-height: 1.42; padding-left: 3.5mm; position: relative; margin-bottom: 1.8mm; }
+.sc li::before { content: ""; position: absolute; left: 0; top: 1.9mm; width: 1.3mm; height: 1.3mm; border-radius: 50%; background: currentColor; opacity: .5; }
+.sc.s3 li::before { background: var(--s3); opacity: 1; }
+.kpi.k3 { border-top-color: var(--s3); }
+/* tabla de tres estados */
+table.cmp3 { font-size: 8.2pt; table-layout: fixed; }
+table.cmp3 thead th { text-align: left; vertical-align: bottom; padding: 0 2.2mm 2.2mm; border-bottom: .5mm solid var(--ink); font-family: "Space Grotesk"; font-size: 9.5pt; font-weight: 600; color: var(--ink); }
+table.cmp3 thead th:first-child { width: 22%; }
+table.cmp3 thead th small { display: block; font-family: "Figtree"; font-weight: 400; font-size: 7.3pt; color: var(--muted); margin-top: .6mm; padding-left: 6.8mm; }
+table.cmp3 thead th.s1 i { background: var(--s1); } table.cmp3 thead th.s2 i { background: var(--s2); } table.cmp3 thead th.s3 i { background: var(--s3); }
+table.cmp3 thead th.s3 { color: var(--s3); }
+table.cmp3 tbody th { text-align: left; font-weight: 600; color: var(--ink); padding: 2.4mm 2.2mm; vertical-align: top; border-bottom: .25mm solid var(--line); }
+table.cmp3 td { padding: 2.4mm 2.2mm; vertical-align: top; border-bottom: .25mm solid var(--line); line-height: 1.4; }
+table.cmp3 td.s1 { color: var(--muted); }
+table.cmp3 td.s2 { color: var(--ink); font-weight: 600; }
+table.cmp3 td.s3 { background: var(--s3-soft); color: var(--ink); font-weight: 600; border-left: .7mm solid var(--s3); }
+/* tabla de páginas nuevas */
+table.data.nov thead th { background: var(--s3); }
+/* capturas */
+.shots2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 5mm; }
+.nshot { margin: 0; }
+.nshot .bar3 { border-radius: 1.6mm 1.6mm 0 0; border: .3mm solid var(--line); border-bottom: 0; }
+.nshot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border: .3mm solid var(--line); border-top: 0; border-radius: 0 0 1.6mm 1.6mm; }
+.nshot figcaption { font-size: 8.2pt; line-height: 1.42; margin-top: 2.2mm; color: var(--ink2); }
+.callout { margin-top: 7mm; background: var(--s3-soft); border-left: 1.2mm solid var(--s3); padding: 4mm 5mm; font-size: 8.8pt; line-height: 1.5; }
+.callout .msg { display: block; margin-top: 2mm; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 7.8pt; color: var(--ink); background: #fff; border-radius: 1mm; padding: 2.5mm 3mm; }
+.cols3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+.cols3 h3 { font-size: 10pt; border-top: 1mm solid var(--s3); padding-top: 2mm; }
+.cols3 p { font-size: 8.4pt; line-height: 1.45; }

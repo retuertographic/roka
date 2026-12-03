@@ -1,0 +1,170 @@
+{
+ "/ · desktop": {
+  "kb": 1004,
+  "requests": 67,
+  "ttfb": 89,
+  "lcp": 508,
+  "cls": 0,
+  "types": {
+   "Document": 20,
+   "Stylesheet": 15,
+   "Font": 52,
+   "Image": 394,
+   "Script": 424,
+   "Fetch": 100
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/servicios/ · desktop": {
+  "kb": 848,
+  "requests": 72,
+  "ttfb": 32,
+  "lcp": 232,
+  "cls": 0,
+  "types": {
+   "Document": 25,
+   "Stylesheet": 15,
+   "Image": 233,
+   "Font": 52,
+   "Script": 424,
+   "Fetch": 100
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/trabajos/ · desktop": {
+  "kb": 767,
+  "requests": 66,
+  "ttfb": 33,
+  "lcp": 232,
+  "cls": 0,
+  "types": {
+   "Document": 23,
+   "Stylesheet": 15,
+   "Image": 155,
+   "Font": 52,
+   "Script": 424,
+   "Fetch": 100
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/casos-de-exito/ · desktop": {
+  "kb": 1200,
+  "requests": 71,
+  "ttfb": 37,
+  "lcp": 304,
+  "cls": 0,
+  "types": {
+   "Document": 26,
+   "Stylesheet": 15,
+   "Image": 584,
+   "Font": 52,
+   "Script": 424,
+   "Fetch": 100
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/ · mobile": {
+  "kb": 486,
+  "requests": 24,
+  "ttfb": 169,
+  "lcp": 1300,
+  "cls": 0,
+  "types": {
+   "Document": 20,
+   "Stylesheet": 15,
+   "Image": 8,
+   "Font": 52,
+   "Script": 375,
+   "Fetch": 16
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/servicios/ · mobile": {
+  "kb": 654,
+  "requests": 39,
+  "ttfb": 167,
+  "lcp": 552,
+  "cls": 0,
+  "types": {
+   "Document": 25,
+   "Stylesheet": 15,
+   "Image": 123,
+   "Font": 52,
+   "Script": 402,
+   "Fetch": 38
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/trabajos/ · mobile": {
+  "kb": 826,
+  "requests": 37,
+  "ttfb": 165,
+  "lcp": 1020,
+  "cls": 0,
+  "types": {
+   "Document": 23,
+   "Stylesheet": 15,
+   "Font": 52,
+   "Image": 332,
+   "Script": 388,
+   "Fetch": 16
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/casos-de-exito/ · mobile": {
+  "kb": 977,
+  "requests": 29,
+  "ttfb": 166,
+  "lcp": 920,
+  "cls": 0,
+  "types": {
+   "Document": 26,
+   "Stylesheet": 15,
+   "Font": 52,
+   "Image": 492,
+   "Script": 376,
+   "Fetch": 16
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ }
+}

@@ -1,0 +1,254 @@
+{
+ "/rotulacion/ · desktop": {
+  "kb": 761,
+  "requests": 63,
+  "ttfb": 33,
+  "lcp": 240,
+  "cls": 0,
+  "types": {
+   "Document": 26,
+   "Stylesheet": 15,
+   "Font": 52,
+   "Image": 145,
+   "Script": 424,
+   "Fetch": 100
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/imprenta/ · desktop": {
+  "kb": 751,
+  "requests": 79,
+  "ttfb": 38,
+  "lcp": 188,
+  "cls": 0,
+  "types": {
+   "Document": 16,
+   "Image": 111,
+   "Font": 52,
+   "Stylesheet": 15,
+   "Script": 424,
+   "Fetch": 134
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/imprenta/flyers/ · desktop": {
+  "kb": 636,
+  "requests": 55,
+  "ttfb": 36,
+  "lcp": 212,
+  "cls": 0,
+  "types": {
+   "Document": 14,
+   "Stylesheet": 15,
+   "Font": 52,
+   "Image": 32,
+   "Script": 424,
+   "Fetch": 100
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/soportes-publicitarios/ · desktop": {
+  "kb": 896,
+  "requests": 95,
+  "ttfb": 32,
+  "lcp": 184,
+  "cls": 0,
+  "types": {
+   "Document": 17,
+   "Stylesheet": 15,
+   "Font": 52,
+   "Image": 237,
+   "Script": 435,
+   "Fetch": 140
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/soportes-publicitarios/vela/ · desktop": {
+  "kb": 638,
+  "requests": 59,
+  "ttfb": 38,
+  "lcp": 164,
+  "cls": 0,
+  "types": {
+   "Document": 14,
+   "Stylesheet": 15,
+   "Font": 52,
+   "Image": 18,
+   "Script": 435,
+   "Fetch": 105
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/vinilo-por-metros/ · desktop": {
+  "kb": 654,
+  "requests": 55,
+  "ttfb": 35,
+  "lcp": 216,
+  "cls": 0,
+  "types": {
+   "Document": 24,
+   "Stylesheet": 15,
+   "Font": 52,
+   "Image": 40,
+   "Script": 424,
+   "Fetch": 100
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/rotulacion/ · mobile": {
+  "kb": 559,
+  "requests": 30,
+  "ttfb": 168,
+  "lcp": 664,
+  "cls": 0,
+  "types": {
+   "Document": 26,
+   "Stylesheet": 15,
+   "Image": 51,
+   "Font": 52,
+   "Script": 389,
+   "Fetch": 27
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/imprenta/ · mobile": {
+  "kb": 909,
+  "requests": 35,
+  "ttfb": 170,
+  "lcp": 816,
+  "cls": 0,
+  "types": {
+   "Document": 16,
+   "Stylesheet": 15,
+   "Image": 417,
+   "Font": 52,
+   "Script": 383,
+   "Fetch": 27
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/imprenta/flyers/ · mobile": {
+  "kb": 572,
+  "requests": 29,
+  "ttfb": 168,
+  "lcp": 752,
+  "cls": 0,
+  "types": {
+   "Document": 14,
+   "Stylesheet": 15,
+   "Image": 86,
+   "Font": 52,
+   "Script": 383,
+   "Fetch": 23
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/soportes-publicitarios/ · mobile": {
+  "kb": 697,
+  "requests": 31,
+  "ttfb": 166,
+  "lcp": 800,
+  "cls": 0,
+  "types": {
+   "Document": 17,
+   "Stylesheet": 15,
+   "Image": 205,
+   "Font": 52,
+   "Script": 387,
+   "Fetch": 21
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/soportes-publicitarios/vela/ · mobile": {
+  "kb": 539,
+  "requests": 33,
+  "ttfb": 167,
+  "lcp": 628,
+  "cls": 0,
+  "types": {
+   "Document": 14,
+   "Stylesheet": 15,
+   "Image": 31,
+   "Font": 52,
+   "Script": 399,
+   "Fetch": 29
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ },
+ "/vinilo-por-metros/ · mobile": {
+  "kb": 492,
+  "requests": 25,
+  "ttfb": 166,
+  "lcp": 596,
+  "cls": 0,
+  "types": {
+   "Document": 24,
+   "Stylesheet": 15,
+   "Image": 8,
+   "Font": 52,
+   "Script": 377,
+   "Fetch": 16
+  },
+  "hosts": [
+   "roka.retuertographicdesign.com",
+   "www.googletagmanager.com",
+   "pagead2.googlesyndication.com"
+  ],
+  "cookies": []
+ }
+}
