@@ -6,6 +6,7 @@ novedades.json (páginas nuevas) y axe-*.json. PDF: imprimir con Chromium (A4, s
 """
 import json
 import os
+import re
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MET = os.path.join(HERE, "..", "metricas")
@@ -22,7 +23,7 @@ axe_nov = load("axe-novedades.json")
 
 PAGES = [("/", "Inicio"), ("/servicios", "Servicios"), ("/trabajos", "Trabajos"), ("/casos-de-exito", "Casos de éxito")]
 PROFILES = [("desktop", "escritorio"), ("mobile", "móvil")]
-# La web publicada (GitHub Pages) usa rutas con barra final.
+# La web nueva publicada usa rutas con barra final.
 ROWS = [(f"{p} · {pr}", f"{p if p == '/' else p + '/'} · {pr}", name, label) for p, name in PAGES for pr, label in PROFILES]
 
 NEW_PAGES = [
@@ -125,9 +126,10 @@ def cmp3(rows):
 
 
 def shot(src, url, caption, cls=""):
+    alt = re.sub(r"<[^>]+>", "", caption)
     return (
         f'<figure class="nshot {cls}"><div class="bar3"><i></i><i></i><i></i><span>{url}</span></div>'
-        f'<img src="assets/{src}" alt="{caption}"><figcaption>{caption}</figcaption></figure>'
+        f'<img src="assets/{src}" alt="{alt}"><figcaption>{caption}</figcaption></figure>'
     )
 
 
@@ -140,7 +142,7 @@ cover = """<section class="page cover">
 </div>
 <div class="cover-states"><div class="st s1"><i>1</i><b>Situación actual</b><span>rokacreativa.com</span></div><div class="arrow">→</div><div class="st s2"><i>2</i><b>Mejoras</b><span>rendimiento, SEO, accesibilidad</span></div><div class="arrow">→</div><div class="st s3"><i>3</i><b>Novedades</b><span>imprenta, soportes, vinilo y más</span></div></div>
 <div class="cover-shots nov">
-  <figure class="shot-desk"><div class="bar3"><i></i><i></i><i></i><span>roka.retuertographicdesign.com/imprenta</span></div><img src="assets/nov-imprenta.jpg" alt="Nueva sección de imprenta"></figure>
+  <figure class="shot-desk"><div class="bar3"><i></i><i></i><i></i><span>Roka Creativa · /imprenta</span></div><img src="assets/nov-imprenta.jpg" alt="Nueva sección de imprenta"></figure>
   <figure class="shot-mob"><img src="assets/nov-m-soportes.jpg" alt="Soportes publicitarios en móvil"></figure>
 </div>
 <div class="cover-bottom">
@@ -180,7 +182,7 @@ p2 = page(2, f"""<p class="eyebrow">01 · Resumen ejecutivo</p>
   <div class="kpi k3"><b>7 → 40</b><span>páginas, con 24 calculadoras de precio</span></div>
   <div class="kpi k3"><b>0</b><span>incidencias de accesibilidad, también en las páginas nuevas</span></div>
 </div>
-<p class="note">Mediciones de laboratorio con Chromium el 2 y el 3 de diciembre de 2026: escritorio 1440×900 y móvil 390×844 con red 4G (150 ms, 10 Mbit/s) y CPU ×4 más lenta; mediana de tres pases. La web nueva se midió publicada en roka.retuertographicdesign.com (GitHub Pages) y la actual en rokacreativa.com (Vercel).</p>""")
+<p class="note">Mediciones de laboratorio con Chromium el 2 y el 3 de diciembre de 2026: escritorio 1440×900 y móvil 390×844 con red 4G (150 ms, 10 Mbit/s) y CPU ×4 más lenta; mediana de tres pases. Las dos webs se midieron publicadas: la actual en rokacreativa.com y la nueva en su versión definitiva.</p>""")
 
 p3 = page(3, f"""<p class="eyebrow">02 · Comparativa en tres estados</p>
 <h2>Técnica: velocidad, buscadores y accesibilidad</h2>
@@ -208,13 +210,12 @@ p4 = page(4, f"""<p class="eyebrow">02 · Comparativa en tres estados</p>
     ("Vinilo impreso", "—", "—", "Estudio online: subir diseños, medidas en cm, rollos de 60/100/130 cm, distribución automática y exportación a 150 ppp"),
     ("Portfolio", "88 trabajos en una página larga por categorías", "Sin saltos y con visor por teclado", "Filtros por categoría con contador, 12 trabajos y «Mostrar más»"),
     ("Navegación", "Inicio, Servicios, Trabajos, Casos, Contacto", "Menús con nombre accesible", "Menú desplegable «Servicios» con las 5 secciones nuevas; pie de página actualizado"),
-    ("Publicación", "Vercel, rokacreativa.com", "Versión de servidor con cabeceras de seguridad", "Vista previa pública en roka.retuertographicdesign.com con HTTPS y despliegue automático"),
 ])}
 <p class="tablenote mt2">«—» indica que en ese estado no hay cambio respecto al anterior.</p>""")
 
 p5 = page(5, f"""<p class="eyebrow">03 · Rendimiento de las páginas existentes</p>
 <h2>Velocidad de carga: actual frente a nueva</h2>
-<p class="intro">El <b>LCP</b> mide cuánto tarda en verse el contenido principal; Google considera buena una experiencia con un LCP de 2,5 s o menos. Las dos webs se midieron publicadas, cada una en su alojamiento.</p>
+<p class="intro">El <b>LCP</b> mide cuánto tarda en verse el contenido principal; Google considera buena una experiencia con un LCP de 2,5 s o menos. Las dos webs se midieron publicadas.</p>
 <div class="legend"><span><i class="sw o"></i>Situación actual (rokacreativa.com)</span><span><i class="sw n"></i>Web nueva publicada</span></div>
 {lcp_chart}
 {kb_chart}""")
@@ -232,7 +233,7 @@ p6 = page(6, f"""<p class="eyebrow">03 · Rendimiento</p>
 {new_rows}</tbody></table>
 <p class="tablenote">Las páginas nuevas cumplen los umbrales de Google con margen, incluidas las calculadoras.</p>
 <div class="cards">
-  <div class="card"><h3>Visible sin esperar</h3><p>Cabeceras y hero con animación CSS; el contenido no depende de que cargue React.</p></div>
+  <div class="card"><h3>Visible sin esperar</h3><p>Portada y títulos de página con animación CSS; el contenido no depende de que cargue React.</p></div>
   <div class="card"><h3>Imágenes a medida</h3><p>Cada foto se sirve al ancho que pide la pantalla, con su hueco reservado para que nada salte.</p></div>
   <div class="card"><h3>Menos JavaScript</h3><p>Fuera la librería de animación; Google Ads se descarga cuando la página ya ha cargado.</p></div>
 </div>""")
@@ -261,15 +262,15 @@ p8 = page(8, f"""<p class="eyebrow">04 · Novedades</p>
   <div><h3>Mismo estilo</h3><p>Todo se ha integrado en el diseño oscuro de Roka Creativa, con su tipografía y componentes.</p></div>
 </div>""")
 
-p9 = page(9, """<p class="eyebrow">05 · Seguridad y próximos pasos</p>
+p9 = page(9, """<p class="eyebrow">05 · Próximos pasos</p>
 <h2>Antes de publicar en rokacreativa.com</h2>
-<p class="intro">La versión de servidor incluye cabeceras de seguridad (HSTS con subdominios, anti-clickjacking, nosniff, Referrer y Permissions-Policy). <b>GitHub Pages no permite cabeceras propias</b>: la vista previa actual sirve HTTPS, pero esas cabeceras solo se aplicarán al desplegar en Vercel u otro hosting con servidor.</p>
+<p class="intro">La nueva web está lista. Estos son los puntos que conviene cerrar con Roka Creativa antes de presentarla al público.</p>
 <ol class="steps">
   <li><b>Revisar precios.</b> Las tarifas de imprenta y soportes son orientativas y sin IGIC; hay que ajustarlas a las de Roka. Dípticos y photocalls de 3×4, 3×5 y 3×6 aparecen como «A presupuestar».</li>
   <li><b>Confirmar textos.</b> Dirección del taller en las preguntas frecuentes («Calle Tagara, 16, Adeje») y la oferta de preparar archivos sin fondo en vinilo por metros.</li>
-  <li><b>Publicar en el dominio.</b> Desplegar la versión de servidor (Vercel) y apuntar rokacreativa.com; canonical, sitemap y datos estructurados ya usan ese dominio.</li>
-  <li><b>Formulario.</b> Configurar Resend (RESEND_API_KEY, CONTACT_TO y CONTACT_FROM). En la vista previa estática el formulario abre el correo del visitante.</li>
-  <li><b>Consentimiento y CSP.</b> Decidir el modo de consentimiento de Google y añadir una política de seguridad de contenidos compatible con Google Ads.</li>
+  <li><b>Publicar en rokacreativa.com.</b> Canonical, sitemap y datos estructurados ya usan ese dominio.</li>
+  <li><b>Formulario.</b> Configurar el envío de mensajes del formulario de contacto al email de Roka Creativa.</li>
+  <li><b>Consentimiento.</b> Decidir el modo de consentimiento de cookies de Google Ads (avanzado, como ahora, o básico).</li>
   <li><b>Datos reales.</b> Tras publicar, revisar Core Web Vitals de campo en Search Console y las conversiones de WhatsApp y email.</li>
 </ol>
 <div class="sign">
