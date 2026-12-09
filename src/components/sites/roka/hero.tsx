@@ -140,9 +140,6 @@ export function Hero() {
           riffs visuales que dejan huella.{" "}
           <span className="mt-2 block font-medium text-foreground">Let&apos;s Rock Your Brand 🤘</span>
         </p>
-        <p className="hero-in mt-6 inline-block rounded-md border border-yellow-400/40 bg-black px-4 py-2 text-base font-bold text-yellow-400 [--hero-d:0.62s]">
-          ¡Hola, Karen! Te deseamos mucha suerte en todos tus proyectos. 🤘
-        </p>
         <div className="hero-in mt-10 flex flex-wrap gap-4 [--hero-d:0.7s]">
           <Button size="lg" nativeButton={false} render={<Link href="#trabajos" />}>
             Ver trabajos
