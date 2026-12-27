@@ -6,7 +6,7 @@ import { CookieBanner } from "@/components/sites/roka/cookie-banner"
 import { Footer } from "@/components/sites/roka/footer"
 import { GOOGLE_ADS_ID } from "@/components/sites/roka/gtag"
 import { Navbar } from "@/components/sites/roka/navbar"
-import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_URL } from "@/lib/site"
+import { DEFAULT_DESCRIPTION, HIDE_FROM_SEARCH, SITE_NAME, SITE_URL } from "@/lib/site"
 import "./globals.css"
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] })
@@ -19,6 +19,7 @@ export const metadata: Metadata = {
     template: "%s | Roka Creativa",
   },
   description: DEFAULT_DESCRIPTION,
+  ...(HIDE_FROM_SEARCH && { robots: { index: false, follow: false } }),
   openGraph: {
     title: "Roka Creativa — Let's Rock Your Brand",
     description: "Agencia de diseño gráfico, imprenta, rotulación y desarrollo web en Tenerife Sur.",
